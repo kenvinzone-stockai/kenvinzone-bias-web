@@ -303,8 +303,16 @@ def build(db: Path, overrides_path: Path) -> dict:
         for key, meta in ASSETS.items():
             tf = {t: read_bias(conn, key, t) for t in TIMEFRAMES}
             g = read_gamma_db(conn, meta["underlying"]) or None
-            if key in overrides:                       # manual wins if provided
-                g = {"source": "manual", **overrides[key]}
+            if key in overrides:
+                # Mốc nhập tay chỉ thắng khi mới bằng hoặc mới hơn snapshot của engine,
+                # tránh để một mốc cũ (ví dụ từ slide tuần trước) che dữ liệu GLD/SPY/QQQ vừa cập nhật.
+                ov = overrides[key]
+                ov_date = str(ov.get("asOf") or "")[:10]
+                db_date = str((g or {}).get("asOf") or "")[:10]
+                if not g or not db_date or (ov_date and ov_date >= db_date):
+                    g = {"source": "manual", **ov}
+                else:
+                    print(f"[export] {key}: manual gamma override ({ov_date}) is older than engine snapshot ({db_date}); using engine data")
             assets[key] = {
                 "label": meta["label"],
                 "weekly": tf["weekly"],
