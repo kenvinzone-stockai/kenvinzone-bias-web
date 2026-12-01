@@ -668,7 +668,7 @@ em { font-style: normal; color: var(--text); font-weight: 600; }
   padding: 6px 11px; font-size: 12px; flex-shrink: 0;
 }
 
-@media (max-width: 1120px) {
+@media (max-width: 1300px) {
   .eco-dock { display: none; }
   .mobile-eco-strip { display: flex; }
 }
@@ -699,3 +699,16 @@ em { font-style: normal; color: var(--text); font-weight: 600; }
   transform: skewX(-20deg); transition: left 0.55s ease; pointer-events: none;
 }
 .btn.primary:hover::after { left: 135%; }
+
+/* ── Zone 4: kết hợp Bias với từng chỉ báo ─────────────────────────────── */
+.suite { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.suite-item { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel-2); color: var(--muted); text-decoration: none; font-size: 12.5px; line-height: 1.45; transition: border-color .2s ease, transform .2s ease; }
+.suite-item b { color: var(--text); font-size: 13px; }
+.suite-item:hover { border-color: var(--cyan); transform: translateY(-1px); }
+.suite-note { font-size: 12px; color: var(--dim); }
+@media (max-width: 760px) { .suite { grid-template-columns: 1fr; } }
+/* Điện thoại nhỏ: thanh trên cùng không tràn ngang (ẩn chữ trạng thái, giữ chấm xanh) */
+@media (max-width: 480px) {
+  .topbar .status #status-text { display: none; }
+  .topbar-inner { gap: 8px; }
+}
