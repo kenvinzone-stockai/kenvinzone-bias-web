@@ -10,7 +10,8 @@ import json
 import gzip
 import shutil
 from pathlib import Path
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
+import sqlite3
 
 # Setup root paths
 ENGINE_ROOT = Path(__file__).resolve().parent
@@ -37,6 +38,40 @@ from ingestion.pipeline import run_ingestion
 from bias.engine import BiasEngine
 from scripts.export_web_json import build, validate
 
+def latest_bias_date(path: Path, timeframe: str) -> date | None:
+    """Ngày của kết quả Bias mới nhất trong DB cho một khung (weekly / daily)."""
+    try:
+        con = sqlite3.connect(path.as_posix())
+        row = con.execute("SELECT MAX(date) FROM bias_results WHERE timeframe = ?", (timeframe,)).fetchone()
+        con.close()
+        return date.fromisoformat(str(row[0])[:10]) if row and row[0] else None
+    except Exception as exc:
+        print(f"[DB] Could not read latest {timeframe} bias date: {exc}")
+        return None
+
+
+def checkpoint_sqlite(path: Path) -> None:
+    """Gộp nhật ký WAL vào file DB chính trước khi nén.
+
+    DB chạy ở chế độ WAL: các dòng mới ghi nằm trong market_bias.db-wal cho tới khi
+    được checkpoint. Nếu nén market_bias.db mà bỏ qua bước này, file .gz đưa lên Git
+    sẽ thiếu kết quả mới (ví dụ Weekly Bias của thứ Hai) và lần chạy sau đọc lại dữ liệu cũ.
+    """
+    try:
+        from core.database import engine as sa_engine
+        sa_engine.dispose()
+    except Exception as exc:
+        print(f"[DB] Engine dispose skipped: {exc}")
+    con = sqlite3.connect(path.as_posix())
+    try:
+        busy, log_frames, done = con.execute("PRAGMA wal_checkpoint(TRUNCATE)").fetchone()
+        print(f"[DB] WAL checkpoint: busy={busy} log={log_frames} checkpointed={done}")
+        if busy:
+            raise RuntimeError("WAL checkpoint could not complete (database busy)")
+    finally:
+        con.close()
+
+
 def main():
     print("=" * 60)
     print("  KENVINZONE MARKET BIAS — CLOUD AUTONOMOUS RUNNER")
@@ -59,6 +94,14 @@ def main():
     print(f"[Calendar] Target Date: {today} ({weekday_names[weekday]})")
 
     is_weekly_day = weekday in (0, 4)  # Monday or Friday
+
+    # Tự phục hồi: nếu điểm Weekly mới nhất cũ hơn thứ Hai gần nhất
+    # (ví dụ lần chạy thứ Hai bị lỗi hoặc dữ liệu không được lưu), chạy Weekly ngay hôm nay.
+    last_weekly = latest_bias_date(db_path, "weekly")
+    last_monday = today - timedelta(days=weekday)
+    if not is_weekly_day and (last_weekly is None or last_weekly < last_monday):
+        print(f"[Calendar] Weekly Bias is stale (last {last_weekly}, expected >= {last_monday}): recomputing Weekly today.")
+        is_weekly_day = True
 
     # 2. Ingestion
     print("\n--- 1. INGESTING FRESH MARKET DATA ---")
@@ -142,7 +185,7 @@ def main():
     # Re-compress DB for Git storage
     if db_path.exists():
         print("\n[DB] Syncing database compression...")
-        import gzip, shutil
+        checkpoint_sqlite(db_path)
         with open(db_path, "rb") as f_in, gzip.open(db_gz, "wb", compresslevel=9) as f_out:
             shutil.copyfileobj(f_in, f_out)
         print("[DB] market_bias.db.gz updated.")
