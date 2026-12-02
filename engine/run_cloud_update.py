@@ -159,7 +159,6 @@ def main():
 
     # 4. Export Web JSON
     print("\n--- 3. EXPORTING PUBLIC TERMINAL JSON ---")
-    db_path = ENGINE_ROOT / "data" / "market_bias.db"
     out_path = REPO_ROOT / "data" / "latest.json"
     gamma_overrides = REPO_ROOT / "data" / "gamma-overrides.json"
 
