@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-04T07:05:41+07:00",
+  "generatedAt": "2026-12-04T07:54:41+07:00",
   "frameworkVersion": 1,
   "scale": {
     "min": -100,
@@ -27,10 +27,10 @@
       "weekly": {
         "asOf": "2026-12-04",
         "computedAt": "2026-12-04 00:05:36.558024",
-        "score": -22.3,
+        "score": -24.8,
         "regime": "Strong Bearish",
         "prevScore": -18.4,
-        "scoreChange": -3.9,
+        "scoreChange": -6.4,
         "prevRegime": "Strong Bearish",
         "dataCoverage": 0.952,
         "frameworkVersion": 1,
@@ -44,8 +44,8 @@
           {
             "key": "rates",
             "weight": 0.1778,
-            "rawScore": -24.3,
-            "contribution": -4.31
+            "rawScore": -32.6,
+            "contribution": -5.79
           },
           {
             "key": "flows",
@@ -56,13 +56,7 @@
           {
             "key": "liquidity",
             "weight": 0.0889,
-            "rawScore": 22.6,
-            "contribution": 2.01
-          },
-          {
-            "key": "risk",
-            "weight": 0.0667,
-            "rawScore": 18.4,
+            "rawScore": 13.7,
             "contribution": 1.22
           },
           {
@@ -70,6 +64,12 @@
             "weight": 0.1333,
             "rawScore": -9.2,
             "contribution": -1.22
+          },
+          {
+            "key": "risk",
+            "weight": 0.0667,
+            "rawScore": 14.3,
+            "contribution": 0.95
           },
           {
             "key": "breadth",
@@ -105,11 +105,11 @@
           },
           {
             "name": "hy_oas",
-            "contribution": 0.89
+            "contribution": 0.61
           },
           {
-            "name": "net_liquidity_zscore",
-            "contribution": 0.29
+            "name": "gld_gex",
+            "contribution": 0.28
           }
         ],
         "topNegative": [
@@ -118,12 +118,12 @@
             "contribution": -15.53
           },
           {
-            "name": "us_5y_real_yield",
-            "contribution": -2.23
+            "name": "us_10y_real_yield",
+            "contribution": -3.34
           },
           {
-            "name": "us_10y_real_yield",
-            "contribution": -2.09
+            "name": "us_5y_real_yield",
+            "contribution": -2.45
           },
           {
             "name": "cot_gold_trend",
@@ -138,10 +138,10 @@
       "daily": {
         "asOf": "2026-12-04",
         "computedAt": "2026-12-04 00:05:35.803131",
-        "score": -25.3,
+        "score": -31.4,
         "regime": "Strong Bearish",
         "prevScore": -25.3,
-        "scoreChange": 0.0,
+        "scoreChange": -6.2,
         "prevRegime": "Strong Bearish",
         "dataCoverage": 0.905,
         "frameworkVersion": 1,
@@ -151,6 +151,12 @@
             "weight": 0.1778,
             "rawScore": -100.0,
             "contribution": -17.78
+          },
+          {
+            "key": "rates",
+            "weight": 0.1778,
+            "rawScore": -43.0,
+            "contribution": -7.65
           },
           {
             "key": "flows",
@@ -165,28 +171,22 @@
             "contribution": -3.34
           },
           {
-            "key": "rates",
-            "weight": 0.1778,
-            "rawScore": -14.7,
-            "contribution": -2.61
-          },
-          {
-            "key": "liquidity",
-            "weight": 0.0889,
-            "rawScore": 27.4,
-            "contribution": 2.44
-          },
-          {
             "key": "gold_specific",
             "weight": 0.1333,
             "rawScore": -12.9,
             "contribution": -1.73
           },
           {
+            "key": "liquidity",
+            "weight": 0.0889,
+            "rawScore": 18.0,
+            "contribution": 1.6
+          },
+          {
             "key": "risk",
             "weight": 0.0667,
-            "rawScore": 22.6,
-            "contribution": 1.51
+            "rawScore": 18.2,
+            "contribution": 1.21
           },
           {
             "key": "breadth",
@@ -212,14 +212,14 @@
           },
           {
             "name": "hy_oas",
-            "contribution": 0.99
-          },
-          {
-            "name": "net_liquidity_zscore",
-            "contribution": 0.29
+            "contribution": 0.7
           },
           {
             "name": "gld_gex",
+            "contribution": 0.28
+          },
+          {
+            "name": "move_index",
             "contribution": 0.28
           }
         ],
@@ -229,27 +229,27 @@
             "contribution": -17.78
           },
           {
+            "name": "us_10y_real_yield",
+            "contribution": -4.07
+          },
+          {
+            "name": "us_5y_real_yield",
+            "contribution": -3.58
+          },
+          {
             "name": "cot_gold_trend",
             "contribution": -3.34
           },
           {
             "name": "gld_momentum",
             "contribution": -1.65
-          },
-          {
-            "name": "gold_spx_divergence",
-            "contribution": -1.55
-          },
-          {
-            "name": "us_10y_real_yield",
-            "contribution": -1.5
           }
         ]
       },
       "divergence": {
         "status": "ALIGNED",
-        "weeklyScore": -22.3,
-        "dailyScore": -25.3,
+        "weeklyScore": -24.8,
+        "dailyScore": -31.4,
         "rule": "DIVERGENCE when weekly and daily scores have opposite signs"
       },
       "gamma": {
@@ -260,7 +260,7 @@
         "putWall": 320.0,
         "callWall": 340.0,
         "gammaFlip": 333.3,
-        "netGex": 171959048.0,
+        "netGex": 171960217.0,
         "gammaRegime": "positive",
         "spotAsset": {
           "symbol": "XAUUSD",
@@ -282,10 +282,10 @@
       "weekly": {
         "asOf": "2026-12-04",
         "computedAt": "2026-12-04 00:05:36.496594",
-        "score": -9.7,
+        "score": -11.2,
         "regime": "Bearish",
         "prevScore": -9.6,
-        "scoreChange": -0.2,
+        "scoreChange": -1.7,
         "prevRegime": "Bearish",
         "dataCoverage": 0.926,
         "frameworkVersion": 1,
@@ -303,10 +303,10 @@
             "contribution": -4.22
           },
           {
-            "key": "risk",
+            "key": "rates",
             "weight": 0.125,
             "rawScore": -20.0,
-            "contribution": -2.49
+            "contribution": -2.5
           },
           {
             "key": "breadth",
@@ -315,28 +315,28 @@
             "contribution": 2.16
           },
           {
+            "key": "risk",
+            "weight": 0.125,
+            "rawScore": -12.9,
+            "contribution": -1.61
+          },
+          {
             "key": "flows",
             "weight": 0.125,
             "rawScore": 10.1,
             "contribution": 1.27
           },
           {
-            "key": "liquidity",
-            "weight": 0.125,
-            "rawScore": 10.1,
-            "contribution": 1.26
-          },
-          {
-            "key": "rates",
-            "weight": 0.125,
-            "rawScore": -9.7,
-            "contribution": -1.22
-          },
-          {
             "key": "options",
             "weight": 0.125,
             "rawScore": 8.0,
             "contribution": 1.0
+          },
+          {
+            "key": "liquidity",
+            "weight": 0.125,
+            "rawScore": 1.3,
+            "contribution": 0.16
           }
         ],
         "topPositive": [
@@ -358,7 +358,7 @@
           },
           {
             "name": "fed_balance_sheet",
-            "contribution": 0.49
+            "contribution": 0.54
           }
         ],
         "topNegative": [
@@ -371,26 +371,26 @@
             "contribution": -3.37
           },
           {
-            "name": "hy_oas",
-            "contribution": -1.67
-          },
-          {
             "name": "ig_oas",
-            "contribution": -1.57
+            "contribution": -1.2
           },
           {
-            "name": "sofr_ffr_spread",
-            "contribution": -0.94
+            "name": "hy_oas",
+            "contribution": -1.15
+          },
+          {
+            "name": "us_10y_real_yield",
+            "contribution": -1.12
           }
         ]
       },
       "daily": {
         "asOf": "2026-12-04",
         "computedAt": "2026-12-04 00:05:35.788168",
-        "score": -8.6,
+        "score": -10.9,
         "regime": "Bearish",
         "prevScore": -8.6,
-        "scoreChange": 0.0,
+        "scoreChange": -2.3,
         "prevRegime": "Bearish",
         "dataCoverage": 0.889,
         "frameworkVersion": 1,
@@ -402,10 +402,10 @@
             "contribution": -8.95
           },
           {
-            "key": "risk",
+            "key": "rates",
             "weight": 0.125,
-            "rawScore": -22.9,
-            "contribution": -2.86
+            "rawScore": -19.6,
+            "contribution": -2.45
           },
           {
             "key": "breadth",
@@ -414,22 +414,22 @@
             "contribution": 2.24
           },
           {
+            "key": "risk",
+            "weight": 0.125,
+            "rawScore": -15.4,
+            "contribution": -1.93
+          },
+          {
             "key": "options",
             "weight": 0.125,
             "rawScore": 8.0,
             "contribution": 1.0
           },
           {
-            "key": "rates",
-            "weight": 0.125,
-            "rawScore": -6.3,
-            "contribution": -0.79
-          },
-          {
             "key": "liquidity",
             "weight": 0.125,
-            "rawScore": 5.1,
-            "contribution": 0.64
+            "rawScore": -7.3,
+            "contribution": -0.91
           },
           {
             "key": "flows",
@@ -462,8 +462,8 @@
             "contribution": 0.69
           },
           {
-            "name": "net_liquidity_momentum_4w",
-            "contribution": 0.62
+            "name": "spx_net_new_highs",
+            "contribution": 0.44
           }
         ],
         "topNegative": [
@@ -472,27 +472,27 @@
             "contribution": -8.95
           },
           {
-            "name": "hy_oas",
-            "contribution": -1.86
+            "name": "us_10y_real_yield",
+            "contribution": -1.36
           },
           {
             "name": "ig_oas",
-            "contribution": -1.7
+            "contribution": -1.32
+          },
+          {
+            "name": "hy_oas",
+            "contribution": -1.31
           },
           {
             "name": "sofr_ffr_spread",
             "contribution": -0.94
-          },
-          {
-            "name": "us_10y_real_yield",
-            "contribution": -0.51
           }
         ]
       },
       "divergence": {
         "status": "ALIGNED",
-        "weeklyScore": -9.7,
-        "dailyScore": -8.6,
+        "weeklyScore": -11.2,
+        "dailyScore": -10.9,
         "rule": "DIVERGENCE when weekly and daily scores have opposite signs"
       },
       "gamma": {
@@ -503,7 +503,7 @@
         "putWall": 700.0,
         "callWall": 750.0,
         "gammaFlip": 734.38,
-        "netGex": 2133234042.0,
+        "netGex": 2133344019.0,
         "gammaRegime": "positive",
         "spotAsset": {
           "symbol": "SPX",
@@ -525,10 +525,10 @@
       "weekly": {
         "asOf": "2026-12-04",
         "computedAt": "2026-12-04 00:05:36.555711",
-        "score": -10.0,
+        "score": -13.0,
         "regime": "Bearish",
         "prevScore": -10.4,
-        "scoreChange": 0.4,
+        "scoreChange": -2.6,
         "prevRegime": "Bearish",
         "dataCoverage": 0.909,
         "frameworkVersion": 1,
@@ -540,16 +540,10 @@
             "contribution": -8.27
           },
           {
-            "key": "risk",
-            "weight": 0.1212,
-            "rawScore": -18.9,
-            "contribution": -2.29
-          },
-          {
             "key": "rates",
             "weight": 0.1818,
-            "rawScore": -10.9,
-            "contribution": -1.98
+            "rawScore": -22.8,
+            "contribution": -4.15
           },
           {
             "key": "breadth",
@@ -558,16 +552,16 @@
             "contribution": 1.87
           },
           {
+            "key": "risk",
+            "weight": 0.1212,
+            "rawScore": -13.7,
+            "contribution": -1.67
+          },
+          {
             "key": "positioning",
             "weight": 0.1212,
             "rawScore": -12.5,
             "contribution": -1.52
-          },
-          {
-            "key": "liquidity",
-            "weight": 0.1212,
-            "rawScore": 8.2,
-            "contribution": 0.99
           },
           {
             "key": "options",
@@ -580,6 +574,12 @@
             "weight": 0.1212,
             "rawScore": 4.4,
             "contribution": 0.53
+          },
+          {
+            "key": "liquidity",
+            "weight": 0.1212,
+            "rawScore": -4.1,
+            "contribution": -0.49
           }
         ],
         "topPositive": [
@@ -614,26 +614,26 @@
             "contribution": -3.31
           },
           {
-            "name": "hy_oas",
-            "contribution": -2.02
+            "name": "us_10y_real_yield",
+            "contribution": -2.03
           },
           {
             "name": "us_5y_real_yield",
-            "contribution": -1.33
+            "contribution": -1.47
           },
           {
-            "name": "us_10y_real_yield",
-            "contribution": -1.27
+            "name": "hy_oas",
+            "contribution": -1.4
           }
         ]
       },
       "daily": {
         "asOf": "2026-12-04",
         "computedAt": "2026-12-04 00:05:35.801135",
-        "score": -7.1,
+        "score": -12.7,
         "regime": "Bearish",
         "prevScore": -7.1,
-        "scoreChange": 0.0,
+        "scoreChange": -5.5,
         "prevRegime": "Bearish",
         "dataCoverage": 0.864,
         "frameworkVersion": 1,
@@ -645,16 +645,16 @@
             "contribution": -9.86
           },
           {
+            "key": "rates",
+            "weight": 0.1818,
+            "rawScore": -26.5,
+            "contribution": -4.82
+          },
+          {
             "key": "positioning",
             "weight": 0.1212,
             "rawScore": 21.4,
             "contribution": 2.59
-          },
-          {
-            "key": "risk",
-            "weight": 0.1212,
-            "rawScore": -19.7,
-            "contribution": -2.39
           },
           {
             "key": "breadth",
@@ -663,10 +663,10 @@
             "contribution": 1.96
           },
           {
-            "key": "liquidity",
+            "key": "risk",
             "weight": 0.1212,
-            "rawScore": 11.6,
-            "contribution": 1.41
+            "rawScore": -14.2,
+            "contribution": -1.73
           },
           {
             "key": "flows",
@@ -681,10 +681,10 @@
             "contribution": 0.65
           },
           {
-            "key": "rates",
-            "weight": 0.1818,
-            "rawScore": -3.5,
-            "contribution": -0.63
+            "key": "liquidity",
+            "weight": 0.1212,
+            "rawScore": -5.1,
+            "contribution": -0.62
           }
         ],
         "topPositive": [
@@ -701,12 +701,12 @@
             "contribution": 0.95
           },
           {
-            "name": "net_liquidity_momentum_4w",
-            "contribution": 0.8
-          },
-          {
             "name": "qqq_gex",
             "contribution": 0.65
+          },
+          {
+            "name": "usdjpy_carry",
+            "contribution": 0.64
           }
         ],
         "topNegative": [
@@ -715,27 +715,27 @@
             "contribution": -9.86
           },
           {
-            "name": "hy_oas",
-            "contribution": -2.25
-          },
-          {
             "name": "us_10y_real_yield",
-            "contribution": -0.92
+            "contribution": -2.48
           },
           {
             "name": "us_5y_real_yield",
-            "contribution": -0.68
+            "contribution": -2.13
           },
           {
-            "name": "vxn",
-            "contribution": -0.51
+            "name": "hy_oas",
+            "contribution": -1.59
+          },
+          {
+            "name": "us_10y_nominal_yield",
+            "contribution": -0.55
           }
         ]
       },
       "divergence": {
         "status": "ALIGNED",
-        "weeklyScore": -10.0,
-        "dailyScore": -7.1,
+        "weeklyScore": -13.0,
+        "dailyScore": -12.7,
         "rule": "DIVERGENCE when weekly and daily scores have opposite signs"
       },
       "gamma": {
@@ -746,7 +746,7 @@
         "putWall": 590.0,
         "callWall": 670.0,
         "gammaFlip": 663.84,
-        "netGex": 702532295.0,
+        "netGex": 702545785.0,
         "gammaRegime": "positive",
         "spotAsset": {
           "symbol": "NDX",
