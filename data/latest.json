@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-04T07:54:41+07:00",
+  "generatedAt": "2026-12-04T08:25:08+07:00",
   "frameworkVersion": 1,
   "scale": {
     "min": -100,
@@ -256,24 +256,24 @@
         "underlying": "GLD",
         "source": "mbp_engine",
         "asOf": "2026-12-03",
-        "spot": 342.82,
+        "spot": 335.41,
         "putWall": 320.0,
         "callWall": 340.0,
         "gammaFlip": 333.3,
-        "netGex": 171960217.0,
+        "netGex": 41316933.0,
         "gammaRegime": "positive",
         "spotAsset": {
           "symbol": "XAUUSD",
           "spot": 3686.7,
-          "ratio": 10.754,
+          "ratio": 10.9916,
           "unit": "USD/oz",
-          "putWall": 3441.3,
-          "callWall": 3656.4,
-          "gammaFlip": 3584.3
+          "putWall": 3517.3,
+          "callWall": 3737.2,
+          "gammaFlip": 3663.5
         },
         "expiration": "2026-12-04",
         "maxPain": 333.0,
-        "expectedMove": 4.81,
+        "expectedMove": 8.6,
         "putCallOiRatio": 0.786
       }
     },
@@ -499,20 +499,20 @@
         "underlying": "SPY",
         "source": "mbp_engine",
         "asOf": "2026-12-03",
-        "spot": 739.18,
+        "spot": 738.86,
         "putWall": 700.0,
         "callWall": 750.0,
-        "gammaFlip": 734.38,
-        "netGex": 2133344019.0,
+        "gammaFlip": 734.42,
+        "netGex": 1959810826.0,
         "gammaRegime": "positive",
         "spotAsset": {
           "symbol": "SPX",
           "spot": 7401.26,
-          "ratio": 10.0128,
+          "ratio": 10.0171,
           "unit": "pts",
-          "putWall": 7009.0,
-          "callWall": 7509.6,
-          "gammaFlip": 7353.2
+          "putWall": 7012.0,
+          "callWall": 7512.9,
+          "gammaFlip": 7356.8
         },
         "expiration": "2026-12-04",
         "maxPain": 730.0,
@@ -742,24 +742,24 @@
         "underlying": "QQQ",
         "source": "mbp_engine",
         "asOf": "2026-12-03",
-        "spot": 672.16,
+        "spot": 666.26,
         "putWall": 590.0,
         "callWall": 670.0,
         "gammaFlip": 663.84,
-        "netGex": 702545785.0,
+        "netGex": 212759034.0,
         "gammaRegime": "positive",
         "spotAsset": {
           "symbol": "NDX",
           "spot": 27367.55,
-          "ratio": 40.7158,
+          "ratio": 41.0764,
           "unit": "pts",
-          "putWall": 24022.3,
-          "callWall": 27279.6,
-          "gammaFlip": 27028.8
+          "putWall": 24235.1,
+          "callWall": 27521.2,
+          "gammaFlip": 27268.1
         },
         "expiration": "2026-12-04",
         "maxPain": 657.0,
-        "expectedMove": 7.89,
+        "expectedMove": 9.98,
         "putCallOiRatio": 2.14
       }
     }
