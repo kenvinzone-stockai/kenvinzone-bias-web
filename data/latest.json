@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-04T18:33:19+07:00",
+  "generatedAt": "2026-12-05T07:05:47+07:00",
   "frameworkVersion": 1,
   "scale": {
     "min": -100,
@@ -136,12 +136,12 @@
         ]
       },
       "daily": {
-        "asOf": "2026-12-04",
-        "computedAt": "2026-12-04 00:05:35.803131",
+        "asOf": "2026-12-05",
+        "computedAt": "2026-12-05 00:05:40.863036",
         "score": -32.6,
         "regime": "Strong Bearish",
-        "prevScore": -25.3,
-        "scoreChange": -7.4,
+        "prevScore": -32.6,
+        "scoreChange": 0.0,
         "prevRegime": "Strong Bearish",
         "dataCoverage": 0.857,
         "frameworkVersion": 1,
@@ -255,26 +255,26 @@
       "gamma": {
         "underlying": "GLD",
         "source": "mbp_engine",
-        "asOf": "2026-12-03",
-        "spot": 335.41,
-        "putWall": 320.0,
-        "callWall": 340.0,
-        "gammaFlip": 333.3,
-        "netGex": 41316933.0,
+        "asOf": "2026-12-04",
+        "spot": 346.91,
+        "putWall": 325.0,
+        "callWall": 355.0,
+        "gammaFlip": 332.09,
+        "netGex": 41569386.0,
         "gammaRegime": "positive",
         "spotAsset": {
           "symbol": "XAUUSD",
           "spot": 3675.7,
-          "ratio": 10.9588,
+          "ratio": 10.5955,
           "unit": "USD/oz",
-          "putWall": 3506.8,
-          "callWall": 3726.0,
-          "gammaFlip": 3652.6
+          "putWall": 3443.6,
+          "callWall": 3761.4,
+          "gammaFlip": 3518.7
         },
-        "expiration": "2026-12-04",
-        "maxPain": 333.0,
-        "expectedMove": 8.6,
-        "putCallOiRatio": 0.786
+        "expiration": "2026-12-07",
+        "maxPain": 334.0,
+        "expectedMove": 4.78,
+        "putCallOiRatio": 0.36
       }
     },
     "SPX": {
@@ -385,12 +385,12 @@
         ]
       },
       "daily": {
-        "asOf": "2026-12-04",
-        "computedAt": "2026-12-04 00:05:35.788168",
+        "asOf": "2026-12-05",
+        "computedAt": "2026-12-05 00:05:40.855971",
         "score": -12.6,
         "regime": "Bearish",
-        "prevScore": -8.6,
-        "scoreChange": -4.0,
+        "prevScore": -12.6,
+        "scoreChange": -0.0,
         "prevRegime": "Bearish",
         "dataCoverage": 0.852,
         "frameworkVersion": 1,
@@ -498,26 +498,26 @@
       "gamma": {
         "underlying": "SPY",
         "source": "mbp_engine",
-        "asOf": "2026-12-03",
-        "spot": 738.86,
+        "asOf": "2026-12-04",
+        "spot": 728.08,
         "putWall": 700.0,
         "callWall": 750.0,
-        "gammaFlip": 734.42,
-        "netGex": 1959810826.0,
-        "gammaRegime": "positive",
+        "gammaFlip": 731.03,
+        "netGex": -301313607.0,
+        "gammaRegime": "negative",
         "spotAsset": {
           "symbol": "SPX",
           "spot": 7405.98,
-          "ratio": 10.0235,
+          "ratio": 10.1719,
           "unit": "pts",
-          "putWall": 7016.5,
-          "callWall": 7517.6,
-          "gammaFlip": 7361.5
+          "putWall": 7120.4,
+          "callWall": 7628.9,
+          "gammaFlip": 7436.0
         },
-        "expiration": "2026-12-04",
-        "maxPain": 730.0,
-        "expectedMove": 5.22,
-        "putCallOiRatio": 0.985
+        "expiration": "2026-12-07",
+        "maxPain": 734.0,
+        "expectedMove": 7.21,
+        "putCallOiRatio": 1.001
       }
     },
     "NASDAQ": {
@@ -628,13 +628,13 @@
         ]
       },
       "daily": {
-        "asOf": "2026-12-04",
-        "computedAt": "2026-12-04 00:05:35.801135",
+        "asOf": "2026-12-05",
+        "computedAt": "2026-12-05 00:05:40.860867",
         "score": -15.3,
         "regime": "Strong Bearish",
-        "prevScore": -7.1,
-        "scoreChange": -8.2,
-        "prevRegime": "Bearish",
+        "prevScore": -15.3,
+        "scoreChange": -0.0,
+        "prevRegime": "Strong Bearish",
         "dataCoverage": 0.818,
         "frameworkVersion": 1,
         "categories": [
@@ -741,26 +741,26 @@
       "gamma": {
         "underlying": "QQQ",
         "source": "mbp_engine",
-        "asOf": "2026-12-03",
-        "spot": 666.26,
-        "putWall": 590.0,
+        "asOf": "2026-12-04",
+        "spot": 654.41,
+        "putWall": 649.0,
         "callWall": 670.0,
-        "gammaFlip": 663.84,
-        "netGex": 212759034.0,
-        "gammaRegime": "positive",
+        "gammaFlip": 663.85,
+        "netGex": -332882972.0,
+        "gammaRegime": "negative",
         "spotAsset": {
           "symbol": "NDX",
           "spot": 27610.99,
-          "ratio": 41.4418,
+          "ratio": 42.1922,
           "unit": "pts",
-          "putWall": 24450.6,
-          "callWall": 27766.0,
-          "gammaFlip": 27510.7
+          "putWall": 27382.7,
+          "callWall": 28268.8,
+          "gammaFlip": 28009.3
         },
-        "expiration": "2026-12-04",
-        "maxPain": 657.0,
-        "expectedMove": 9.98,
-        "putCallOiRatio": 2.14
+        "expiration": "2026-12-07",
+        "maxPain": 661.0,
+        "expectedMove": 10.41,
+        "putCallOiRatio": 1.955
       }
     }
   }
