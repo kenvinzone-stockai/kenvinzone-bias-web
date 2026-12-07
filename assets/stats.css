@@ -158,3 +158,23 @@
 }
 .st-btn.ghost { background: transparent; color: var(--text); border-color: var(--line-2); }
 .st-btn:hover { filter: brightness(1.08); }
+
+/* ── Setup × Bias, bộ lọc, vùng Bias (07/12/2026) ───────────────────────── */
+.st-mb { margin-bottom: 12px; }
+.st-setup th, .st-setup td { text-align: center; }
+.st-setup th:first-child, .st-setup td:first-child { text-align: left; }
+.st-setup td.sc { padding: 8px 10px; }
+.st-setup .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; min-width: 150px; }
+.st-setup .v { border-radius: 6px; padding: 6px 4px; font: 600 13.5px var(--mono); font-variant-numeric: tabular-nums;
+  background: color-mix(in srgb, var(--hc) calc(var(--ha) * 100%), var(--panel-2)); }
+.st-setup .v small { display: block; font: 500 11px var(--sans); color: var(--dim); margin-top: 1px; }
+.st-setup .v.thin { opacity: .45; }
+.st-setup .colhead small { display: block; font: 500 11.5px var(--sans); color: var(--dim); }
+.st-setup .sub { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; font: 500 11.5px var(--sans); color: var(--dim); }
+.st-pos { color: var(--r-sbull); } .st-neg { color: var(--r-sbear); }
+.st-method summary { cursor: pointer; list-style: none; }
+.st-method summary::-webkit-details-marker { display: none; }
+.st-method summary h2 { display: inline; }
+.st-method summary::after { content: " ▾"; color: var(--dim); }
+.st-method ul { margin: 12px 0 0; padding-left: 18px; color: var(--muted); font-size: 14px; display: grid; gap: 8px; max-width: 90ch; }
+.st-method b { color: var(--text); }

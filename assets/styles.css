@@ -280,6 +280,9 @@ em { font-style: normal; color: var(--text); font-weight: 600; }
 }
 .playbook h3 { font: 600 13.5px var(--sans); color: var(--accent); }
 .playbook p { margin: 4px 0 0; font-size: 15.5px; line-height: 1.55; max-width: 62ch; }
+.playbook .playbook-evidence { margin-top: 8px; font-size: 13px; color: var(--muted); }
+.playbook .playbook-evidence b { color: var(--text); font-family: var(--mono); font-weight: 600; }
+.playbook .playbook-evidence a { color: var(--accent); white-space: nowrap; }
 
 .facts {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;

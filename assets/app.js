@@ -12,6 +12,7 @@
   // ── Config (edit here, not inline) ────────────────────────────────────────
   const CONFIG = {
     dataUrl: "data/latest.json",
+    setupUrl: "data/setup-stats.json",
     links: {
       telegram: "https://t.me/kenvinzone",
       waitlist: "https://kenvinzone.com/library/paths/master-aurora-standard/",
@@ -80,7 +81,7 @@
   };
 
   // ── State ─────────────────────────────────────────────────────────────────
-  const state = { data: null, asset: "GOLD", tf: "weekly", lang: "vi" };
+  const state = { data: null, setup: null, asset: "GOLD", tf: "weekly", lang: "vi" };
   const $ = (id) => document.getElementById(id);
 
   // ── Formatting ────────────────────────────────────────────────────────────
@@ -363,8 +364,37 @@
     if (d.disclaimer && d.disclaimer[state.lang]) $("disclaimer").textContent = d.disclaimer[state.lang];
   }
 
+
+  // Bằng chứng mô phỏng cho ô "Hôm nay nên làm gì" (data/setup-stats.json, không bắt buộc)
+  function renderEvidence() {
+    const el = $("playbook-evidence"), S = state.setup;
+    const a = state.data.assets[state.asset], b = a && a.daily;
+    const cells = S ? S.cells.filter((c) => c.asset === state.asset && c.setup === "BB") : [];
+    if (!cells.length || !b || b.score == null) { el.hidden = true; return; }
+    const pool = (k) => {
+      let n = 0, s = 0;
+      for (const c of cells) if (c[k] && c[k].n) { n += c[k].n; s += c[k].avgR * c[k].n; }
+      return n ? { n, r: s / n } : null;
+    };
+    const fr = (x) => (x.r > 0 ? "+" : x.r < 0 ? "−" : "") + Math.abs(x.r).toFixed(2) + "R";
+    const th = S.biasThreshold, sc = b.score;
+    const from = S.period.from.split("-").reverse().slice(0, 2).join("/"), to = S.period.to.split("-").reverse().slice(0, 2).join("/");
+    let txt;
+    if (Math.abs(sc) >= th) {
+      const w = pool("with"), ag = pool("against"), side = sc < 0 ? "SELL" : "BUY", opp = sc < 0 ? "BUY" : "SELL";
+      if (!w || !ag) { el.hidden = true; return; }
+      txt = `Mô phỏng BabyBump ${from}–${to} (M1 + M5): vào <b>${side}</b> cùng chiều Bias trung bình <b>${fr(w)}</b>/lệnh (n=${w.n}), vào ${opp} ngược Bias <b>${fr(ag)}</b>/lệnh (n=${ag.n}).`;
+    } else {
+      const nt = pool("neutral");
+      if (!nt) { el.hidden = true; return; }
+      txt = `Mô phỏng BabyBump ${from}–${to} (M1 + M5) khi Bias Ngày trung tính: trung bình <b>${fr(nt)}</b>/lệnh (n=${nt.n}).`;
+    }
+    el.innerHTML = `${txt} <a href="thong-ke.html#setup">Xem chi tiết →</a>`;
+    el.hidden = false;
+  }
+
   function renderAll() {
-    renderTabs(); renderGauge(); renderDivergence(); renderDrivers();
+    renderTabs(); renderGauge(); renderEvidence(); renderDivergence(); renderDrivers();
     renderMatrix(); renderGamma(); renderHowTo(); renderStatus(); renderFooter();
   }
 
@@ -497,6 +527,10 @@
       state.data = data;
       if (!data.assets[state.asset]) state.asset = Object.keys(data.assets)[0];
       drawGaugeFrame(data.regimeThresholds);
+      try {
+        const rs = await fetch(CONFIG.setupUrl, { cache: "no-cache" });
+        if (rs.ok) state.setup = await rs.json();
+      } catch (e) { console.warn("[bias] setup-stats missing", e); }
       renderAll();
     } catch (err) {
       console.error("[bias] load failed", err);

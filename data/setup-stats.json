@@ -1,0 +1,550 @@
+{
+ "schemaVersion": "1.0",
+ "generatedAt": "2026-12-07T09:39+07:00",
+ "period": {
+  "from": "2026-11-03",
+  "to": "2026-12-07"
+ },
+ "biasThreshold": 7,
+ "method": "Mô phỏng (không phải lệnh thật): chạy lại logic EA ULTIMATE trên nến M1 Exness (XAUUSDc, USTECc), vào lệnh ở giá đóng nến tín hiệu, đã trừ spread trung vị (Vàng 0.24, NQ 1.12). Nến chạm cả SL và TP tính SL trước. Bias lấy đúng bản đã publish trên bias.kenvinzone.com tại thời điểm vào lệnh (không dùng dữ liệu tương lai). Đơn vị R = bội số rủi ro ban đầu của lệnh.",
+ "cells": [
+  {
+   "asset": "GOLD",
+   "tf": "M1",
+   "setup": "BB",
+   "setupLabel": "BabyBump 1–4",
+   "all": {
+    "n": 1645,
+    "avgR": 0.013,
+    "win": 0.497,
+    "sumR": 20.9
+   },
+   "with": {
+    "n": 557,
+    "avgR": 0.079,
+    "win": 0.542,
+    "sumR": 43.8
+   },
+   "against": {
+    "n": 574,
+    "avgR": -0.049,
+    "win": 0.469,
+    "sumR": -28.3
+   },
+   "neutral": {
+    "n": 514,
+    "avgR": 0.01,
+    "win": 0.479,
+    "sumR": 5.4
+   }
+  },
+  {
+   "asset": "GOLD",
+   "tf": "M1",
+   "setup": "BRK",
+   "setupLabel": "1st / 2nd Break",
+   "all": {
+    "n": 80,
+    "avgR": 0.183,
+    "win": 0.575,
+    "sumR": 14.6
+   },
+   "with": {
+    "n": 35,
+    "avgR": 0.225,
+    "win": 0.571,
+    "sumR": 7.9
+   },
+   "against": {
+    "n": 22,
+    "avgR": 0.056,
+    "win": 0.545,
+    "sumR": 1.2
+   },
+   "neutral": {
+    "n": 23,
+    "avgR": 0.241,
+    "win": 0.609,
+    "sumR": 5.5
+   }
+  },
+  {
+   "asset": "GOLD",
+   "tf": "M1",
+   "setup": "SUN",
+   "setupLabel": "SUNNY",
+   "all": {
+    "n": 46,
+    "avgR": 0.251,
+    "win": 0.63,
+    "sumR": 11.6
+   },
+   "with": {
+    "n": 17,
+    "avgR": 0.193,
+    "win": 0.588,
+    "sumR": 3.3
+   },
+   "against": {
+    "n": 16,
+    "avgR": 0.279,
+    "win": 0.688,
+    "sumR": 4.5
+   },
+   "neutral": {
+    "n": 13,
+    "avgR": 0.293,
+    "win": 0.615,
+    "sumR": 3.8
+   }
+  },
+  {
+   "asset": "GOLD",
+   "tf": "M1",
+   "setup": "SMC",
+   "setupLabel": "SMC (Retest · Sweep · IFVG)",
+   "all": {
+    "n": 222,
+    "avgR": 0.076,
+    "win": 0.568,
+    "sumR": 16.9
+   },
+   "with": {
+    "n": 93,
+    "avgR": 0.001,
+    "win": 0.527,
+    "sumR": 0.0
+   },
+   "against": {
+    "n": 62,
+    "avgR": 0.008,
+    "win": 0.565,
+    "sumR": 0.5
+   },
+   "neutral": {
+    "n": 67,
+    "avgR": 0.244,
+    "win": 0.627,
+    "sumR": 16.3
+   }
+  },
+  {
+   "asset": "GOLD",
+   "tf": "M5",
+   "setup": "BB",
+   "setupLabel": "BabyBump 1–4",
+   "all": {
+    "n": 340,
+    "avgR": 0.137,
+    "win": 0.541,
+    "sumR": 46.6
+   },
+   "with": {
+    "n": 120,
+    "avgR": 0.151,
+    "win": 0.5,
+    "sumR": 18.2
+   },
+   "against": {
+    "n": 111,
+    "avgR": -0.063,
+    "win": 0.441,
+    "sumR": -7.0
+   },
+   "neutral": {
+    "n": 109,
+    "avgR": 0.324,
+    "win": 0.688,
+    "sumR": 35.4
+   }
+  },
+  {
+   "asset": "GOLD",
+   "tf": "M5",
+   "setup": "BRK",
+   "setupLabel": "1st / 2nd Break",
+   "all": {
+    "n": 14,
+    "avgR": 0.473,
+    "win": 0.571,
+    "sumR": 6.6
+   },
+   "with": {
+    "n": 4,
+    "avgR": 1.072,
+    "win": 1.0,
+    "sumR": 4.3
+   },
+   "against": {
+    "n": 5,
+    "avgR": -0.155,
+    "win": 0.2,
+    "sumR": -0.8
+   },
+   "neutral": {
+    "n": 5,
+    "avgR": 0.622,
+    "win": 0.6,
+    "sumR": 3.1
+   }
+  },
+  {
+   "asset": "GOLD",
+   "tf": "M5",
+   "setup": "SUN",
+   "setupLabel": "SUNNY",
+   "all": {
+    "n": 10,
+    "avgR": 0.273,
+    "win": 0.5,
+    "sumR": 2.7
+   },
+   "with": {
+    "n": 3,
+    "avgR": 0.622,
+    "win": 0.667,
+    "sumR": 1.9
+   },
+   "against": {
+    "n": 4,
+    "avgR": -0.329,
+    "win": 0.25,
+    "sumR": -1.3
+   },
+   "neutral": {
+    "n": 3,
+    "avgR": 0.726,
+    "win": 0.667,
+    "sumR": 2.2
+   }
+  },
+  {
+   "asset": "GOLD",
+   "tf": "M5",
+   "setup": "SMC",
+   "setupLabel": "SMC (Retest · Sweep · IFVG)",
+   "all": {
+    "n": 46,
+    "avgR": 0.059,
+    "win": 0.587,
+    "sumR": 2.7
+   },
+   "with": {
+    "n": 19,
+    "avgR": -0.211,
+    "win": 0.474,
+    "sumR": -4.0
+   },
+   "against": {
+    "n": 16,
+    "avgR": 0.35,
+    "win": 0.688,
+    "sumR": 5.6
+   },
+   "neutral": {
+    "n": 11,
+    "avgR": 0.103,
+    "win": 0.636,
+    "sumR": 1.1
+   }
+  },
+  {
+   "asset": "NASDAQ",
+   "tf": "M1",
+   "setup": "BB",
+   "setupLabel": "BabyBump 1–4",
+   "all": {
+    "n": 1541,
+    "avgR": 0.066,
+    "win": 0.531,
+    "sumR": 102.4
+   },
+   "with": {
+    "n": 515,
+    "avgR": 0.109,
+    "win": 0.522,
+    "sumR": 56.0
+   },
+   "against": {
+    "n": 403,
+    "avgR": -0.06,
+    "win": 0.479,
+    "sumR": -24.0
+   },
+   "neutral": {
+    "n": 623,
+    "avgR": 0.113,
+    "win": 0.573,
+    "sumR": 70.4
+   }
+  },
+  {
+   "asset": "NASDAQ",
+   "tf": "M1",
+   "setup": "BRK",
+   "setupLabel": "1st / 2nd Break",
+   "all": {
+    "n": 73,
+    "avgR": 0.071,
+    "win": 0.562,
+    "sumR": 5.2
+   },
+   "with": {
+    "n": 26,
+    "avgR": 0.314,
+    "win": 0.692,
+    "sumR": 8.2
+   },
+   "against": {
+    "n": 16,
+    "avgR": -0.263,
+    "win": 0.375,
+    "sumR": -4.2
+   },
+   "neutral": {
+    "n": 31,
+    "avgR": 0.039,
+    "win": 0.548,
+    "sumR": 1.2
+   }
+  },
+  {
+   "asset": "NASDAQ",
+   "tf": "M1",
+   "setup": "SUN",
+   "setupLabel": "SUNNY",
+   "all": {
+    "n": 46,
+    "avgR": -0.137,
+    "win": 0.478,
+    "sumR": -6.3
+   },
+   "with": {
+    "n": 20,
+    "avgR": -0.207,
+    "win": 0.5,
+    "sumR": -4.1
+   },
+   "against": {
+    "n": 13,
+    "avgR": -0.071,
+    "win": 0.462,
+    "sumR": -0.9
+   },
+   "neutral": {
+    "n": 13,
+    "avgR": -0.095,
+    "win": 0.462,
+    "sumR": -1.2
+   }
+  },
+  {
+   "asset": "NASDAQ",
+   "tf": "M1",
+   "setup": "SMC",
+   "setupLabel": "SMC (Retest · Sweep · IFVG)",
+   "all": {
+    "n": 235,
+    "avgR": 0.145,
+    "win": 0.574,
+    "sumR": 34.1
+   },
+   "with": {
+    "n": 77,
+    "avgR": 0.149,
+    "win": 0.597,
+    "sumR": 11.5
+   },
+   "against": {
+    "n": 60,
+    "avgR": 0.201,
+    "win": 0.567,
+    "sumR": 12.1
+   },
+   "neutral": {
+    "n": 98,
+    "avgR": 0.108,
+    "win": 0.561,
+    "sumR": 10.6
+   }
+  },
+  {
+   "asset": "NASDAQ",
+   "tf": "M5",
+   "setup": "BB",
+   "setupLabel": "BabyBump 1–4",
+   "all": {
+    "n": 321,
+    "avgR": 0.057,
+    "win": 0.567,
+    "sumR": 18.2
+   },
+   "with": {
+    "n": 109,
+    "avgR": 0.212,
+    "win": 0.651,
+    "sumR": 23.2
+   },
+   "against": {
+    "n": 76,
+    "avgR": -0.145,
+    "win": 0.461,
+    "sumR": -11.0
+   },
+   "neutral": {
+    "n": 136,
+    "avgR": 0.045,
+    "win": 0.559,
+    "sumR": 6.1
+   }
+  },
+  {
+   "asset": "NASDAQ",
+   "tf": "M5",
+   "setup": "BRK",
+   "setupLabel": "1st / 2nd Break",
+   "all": {
+    "n": 13,
+    "avgR": 0.092,
+    "win": 0.538,
+    "sumR": 1.2
+   },
+   "with": {
+    "n": 3,
+    "avgR": -0.028,
+    "win": 0.667,
+    "sumR": -0.1
+   },
+   "against": {
+    "n": 3,
+    "avgR": 0.724,
+    "win": 0.667,
+    "sumR": 2.2
+   },
+   "neutral": {
+    "n": 7,
+    "avgR": -0.128,
+    "win": 0.429,
+    "sumR": -0.9
+   }
+  },
+  {
+   "asset": "NASDAQ",
+   "tf": "M5",
+   "setup": "SUN",
+   "setupLabel": "SUNNY",
+   "all": {
+    "n": 15,
+    "avgR": -0.222,
+    "win": 0.533,
+    "sumR": -3.3
+   },
+   "with": {
+    "n": 3,
+    "avgR": 0.593,
+    "win": 1.0,
+    "sumR": 1.8
+   },
+   "against": {
+    "n": 8,
+    "avgR": -0.168,
+    "win": 0.5,
+    "sumR": -1.3
+   },
+   "neutral": {
+    "n": 4,
+    "avgR": -0.942,
+    "win": 0.25,
+    "sumR": -3.8
+   }
+  },
+  {
+   "asset": "NASDAQ",
+   "tf": "M5",
+   "setup": "SMC",
+   "setupLabel": "SMC (Retest · Sweep · IFVG)",
+   "all": {
+    "n": 42,
+    "avgR": -0.036,
+    "win": 0.524,
+    "sumR": -1.5
+   },
+   "with": {
+    "n": 16,
+    "avgR": 0.386,
+    "win": 0.75,
+    "sumR": 6.2
+   },
+   "against": {
+    "n": 13,
+    "avgR": -0.38,
+    "win": 0.308,
+    "sumR": -4.9
+   },
+   "neutral": {
+    "n": 13,
+    "avgR": -0.21,
+    "win": 0.462,
+    "sumR": -2.7
+   }
+  }
+ ],
+ "filterBB": [
+  {
+   "asset": "GOLD",
+   "tf": "M1",
+   "base": {
+    "n": 1645,
+    "sumR": 20.9,
+    "maxDD": 48.8
+   },
+   "filtered": {
+    "n": 1071,
+    "sumR": 49.2,
+    "maxDD": 34.6
+   }
+  },
+  {
+   "asset": "GOLD",
+   "tf": "M5",
+   "base": {
+    "n": 340,
+    "sumR": 46.6,
+    "maxDD": 14.5
+   },
+   "filtered": {
+    "n": 229,
+    "sumR": 53.5,
+    "maxDD": 9.3
+   }
+  },
+  {
+   "asset": "NASDAQ",
+   "tf": "M1",
+   "base": {
+    "n": 1541,
+    "sumR": 102.4,
+    "maxDD": 51.7
+   },
+   "filtered": {
+    "n": 1142,
+    "sumR": 124.7,
+    "maxDD": 23.7
+   }
+  },
+  {
+   "asset": "NASDAQ",
+   "tf": "M5",
+   "base": {
+    "n": 321,
+    "sumR": 18.2,
+    "maxDD": 12.0
+   },
+   "filtered": {
+    "n": 249,
+    "sumR": 30.0,
+    "maxDD": 13.6
+   }
+  }
+ ]
+}

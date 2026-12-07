@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Nhật ký Market Bias · Vàng & Nasdaq 100 · KenvinZone</title>
-  <meta name="description" content="Toàn bộ lịch sử điểm Market Bias của Vàng và Nasdaq 100 từ 26/10/2026: Regime theo từng phiên, trụ cột đóng góp, mốc Gamma options và giá. Cập nhật tự động mỗi sáng.">
+  <meta name="description" content="Lịch sử điểm Market Bias của Vàng và Nasdaq 100 từ 26/10/2026, hiệu quả setup AURORA khi đi cùng/ngược Bias (mô phỏng), Regime, trụ cột vĩ mô và mốc Gamma. Cập nhật mỗi sáng.">
   <meta name="theme-color" content="#020617">
   <meta property="og:title" content="Nhật ký Market Bias · Vàng & Nasdaq 100">
   <meta property="og:description" content="Lịch sử điểm Bias, Regime, trụ cột vĩ mô và mốc Gamma của Vàng và Nasdaq 100, công khai từng phiên.">
@@ -16,13 +16,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/styles.css?v=20261207-v6">
-  <link rel="stylesheet" href="assets/stats.css?v=20261207-v1">
+  <link rel="stylesheet" href="assets/styles.css?v=20261207-v7">
+  <link rel="stylesheet" href="assets/stats.css?v=20261207-v2">
   <script>
     (function(){try{var m=document.cookie.match(/(?:^|; )kz-theme=(light|dark)/);var s=m?m[1]:localStorage.getItem("kz-theme");if(s){document.documentElement.setAttribute("data-theme",s);}}catch(_){}})();
   </script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" defer></script>
-  <script src="assets/stats.js?v=20261207-v1" defer></script>
+  <script src="assets/stats.js?v=20261207-v2" defer></script>
 </head>
 <body class="stats-page">
   <header class="topbar">
@@ -109,6 +109,32 @@
         <div id="regime-strip" class="st-strip"></div>
       </section>
 
+      <section class="card st-wide" id="setup" aria-labelledby="c9-title">
+        <div class="card-head">
+          <h2 id="c9-title">Setup AURORA × Bias <span class="h-sub">lợi nhuận trung bình mỗi lệnh</span></h2>
+          <span class="tag warn">Mô phỏng · không phải lệnh thật</span>
+        </div>
+        <p class="note st-mt0">Cùng một tín hiệu, vào lệnh <b>cùng chiều</b> Bias và <b>ngược chiều</b> Bias cho kết quả khác nhau thế nào. Đơn vị R là bội số rủi ro ban đầu của lệnh (+0.10R = trung bình mỗi lệnh lời 10% mức rủi ro). Ô mờ là dưới <span class="js-minn">30</span> lệnh, chưa đủ để kết luận.</p>
+        <div class="st-table-wrap"><table class="st-table st-setup" id="setup-table"></table></div>
+        <p class="note" id="setup-period">—</p>
+      </section>
+
+      <section class="card st-half" aria-labelledby="c10-title">
+        <div class="card-head"><h2 id="c10-title">Bỏ lệnh BabyBump ngược Bias</h2><span class="tag warn">Mô phỏng</span></div>
+        <p class="note st-mt0">So sánh khi giữ mọi tín hiệu BabyBump và khi bỏ những lệnh đi ngược Bias Ngày lúc |Bias| ≥ <span class="js-th">7</span>. DD là mức sụt giảm lớn nhất tính bằng R.</p>
+        <div class="st-table-wrap"><table class="st-table" id="filter-table"></table></div>
+      </section>
+
+      <section class="card st-half" aria-labelledby="c11-title">
+        <div class="card-head"><h2 id="c11-title">Giá đi thế nào sau mỗi vùng Bias</h2><span class="tag warn" id="bucket-tag">Mẫu còn nhỏ</span></div>
+        <div class="seg st-mb" role="tablist" aria-label="Tài sản cho bảng vùng Bias">
+          <button role="tab" data-bk="GOLD" aria-selected="true">Vàng</button>
+          <button role="tab" data-bk="NASDAQ" aria-selected="false">Nasdaq 100</button>
+        </div>
+        <div class="st-table-wrap"><table class="st-table" id="bucket-table"></table></div>
+        <p class="note">Biến động giá trung bình từ giá đóng cửa trước ngày publish đến 1 và 5 phiên sau, theo vùng điểm Bias Ngày. Bias là bộ lọc bối cảnh cho setup, không phải tín hiệu dự báo giá; các cửa sổ 5 phiên chồng lên nhau nên không độc lập.</p>
+      </section>
+
       <section class="st-asset-head st-wide" aria-label="Chọn tài sản">
         <h2>Chi tiết theo tài sản</h2>
         <div class="seg" role="tablist" aria-label="Tài sản">
@@ -140,6 +166,19 @@
         <p class="note st-mt0">Bias có cùng chiều với giá sau đó không? Giá tham chiếu là giá đóng cửa gần nhất trước ngày publish. Phiên Trung tính không tính.</p>
         <div class="st-table-wrap"><table class="st-table" id="direction-table"></table></div>
         <p class="note">Dưới 30 tín hiệu thì tỷ lệ này chưa có ý nghĩa thống kê. Chỉ dùng để theo dõi.</p>
+      </section>
+
+      <section class="card st-wide" aria-labelledby="c12-title">
+        <details class="st-method">
+          <summary><h2 id="c12-title">Phương pháp &amp; giới hạn</h2></summary>
+          <ul>
+            <li><b>Điểm Bias, Regime, trụ cột, Gamma:</b> dữ liệu thật do engine tính mỗi sáng, giữ nguyên như đã publish, không chỉnh sửa về sau.</li>
+            <li><b>Setup AURORA × Bias:</b> <span id="method-text">—</span></li>
+            <li><b>Không phải kết quả tài khoản:</b> mô phỏng không tính trượt giá khi có tin, giãn spread, gap cuối tuần hay giới hạn khối lượng của sàn. Kết quả thật thường kém hơn mô phỏng.</li>
+            <li><b>Cỡ mẫu:</b> mỗi con số đi kèm số lệnh hoặc số phiên. Dưới 30 thì chỉ dùng để theo dõi, chưa đủ để kết luận. Hiệu quả trong quá khứ không bảo đảm kết quả tương lai.</li>
+            <li><b>Cập nhật:</b> điểm Bias cập nhật tự động mỗi sáng; bảng mô phỏng cập nhật định kỳ khi có thêm dữ liệu nến (ghi rõ giai đoạn ở dưới bảng).</li>
+          </ul>
+        </details>
       </section>
 
       <section class="card st-wide" aria-labelledby="c8-title">

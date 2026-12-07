@@ -7,6 +7,7 @@
 
   const CONFIG = {
     dataUrl: "data/history.json",
+    setupUrl: "data/setup-stats.json",
     // Direction test stays hidden until the sample is large enough to mean something.
     // Preview it with ?kiem-dinh=1 in the URL.
     showDirectionTest: false,
@@ -30,7 +31,7 @@
     flows: "Dòng tiền ETF", gold_specific: "Đặc thù Vàng",
   };
 
-  const state = { tf: "daily", asset: "GOLD", data: null, charts: {} };
+  const state = { tf: "daily", asset: "GOLD", bk: "GOLD", data: null, setup: null, charts: {} };
   const $ = (id) => document.getElementById(id);
   const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -405,6 +406,77 @@
     $("direction-table").innerHTML = html + "</tbody>";
   }
 
+  // ── Setup AURORA × Bias (mô phỏng, data/setup-stats.json) ───────────────
+  const ASSET_VI = { GOLD: "Vàng", NASDAQ: "Nasdaq 100" };
+  const fmtR = (v) => (v == null ? "—" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(2) + "R");
+  function heat(v) {
+    if (v == null) return `--hc:var(--line);--ha:0`;
+    const a = Math.min(1, Math.abs(v) / 0.3) * 0.28;
+    return `--hc:var(${v >= 0 ? "--r-sbull" : "--r-sbear"});--ha:${a.toFixed(3)}`;
+  }
+  function renderSetup() {
+    const S = state.setup, minN = CONFIG.minSignalsForMeaning;
+    if (!S) { $("setup").hidden = true; return; }
+    document.querySelectorAll(".js-minn").forEach((e) => (e.textContent = minN));
+    document.querySelectorAll(".js-th").forEach((e) => (e.textContent = S.biasThreshold));
+    const cols = [["GOLD", "M1"], ["GOLD", "M5"], ["NASDAQ", "M1"], ["NASDAQ", "M5"]];
+    const setups = [...new Set(S.cells.map((c) => c.setup))];
+    const cell = (a, tf, g) => S.cells.find((c) => c.asset === a && c.tf === tf && c.setup === g);
+    const box = (x) => {
+      if (!x || !x.n) return `<div class="v thin">—<small>n=0</small></div>`;
+      return `<div class="v${x.n < minN ? " thin" : ""}" style="${heat(x.avgR)}" title="${x.n} lệnh · thắng ${pct(x.win)} · tổng ${sign(x.sumR)}R">${fmtR(x.avgR)}<small>n=${x.n}</small></div>`;
+    };
+    let html = `<thead><tr><th>Setup</th>${cols.map(([a, tf]) => `<th class="colhead">${ASSET_VI[a]} ${tf}<div class="sub"><span>Cùng chiều</span><span>Ngược chiều</span></div></th>`).join("")}</tr></thead><tbody>`;
+    for (const g of setups) {
+      const lbl = (S.cells.find((c) => c.setup === g) || {}).setupLabel || g;
+      html += `<tr><td>${esc(lbl)}</td>${cols.map(([a, tf]) => { const c = cell(a, tf, g); return `<td class="sc"><div class="pair">${box(c && c.with)}${box(c && c.against)}</div></td>`; }).join("")}</tr>`;
+    }
+    $("setup-table").innerHTML = html + "</tbody>";
+    $("setup-period").textContent = `Giai đoạn mô phỏng ${dmy(S.period.from)} – ${dmy(S.period.to)}. “Cùng chiều”: lệnh BUY khi Bias Ngày ≥ +${S.biasThreshold} hoặc SELL khi ≤ −${S.biasThreshold}; “ngược chiều” là trường hợp còn lại. Lệnh lúc Bias trung tính không nằm trong bảng. Cập nhật ${String(S.generatedAt).replace("T", " ").slice(0, 16)}.`;
+    $("method-text").textContent = S.method;
+    let f = `<thead><tr><th>Bối cảnh</th><th class="n">Lệnh</th><th class="n">Tổng R</th><th class="n">DD lớn nhất</th></tr></thead><tbody>`;
+    for (const r of S.filterBB) {
+      f += `<tr><td>${ASSET_VI[r.asset]} ${r.tf} · giữ tất cả</td><td class="n">${r.base.n}</td><td class="n">${sign(r.base.sumR)}R</td><td class="n">${num(r.base.maxDD, 1)}R</td></tr>` +
+           `<tr><td><b>${ASSET_VI[r.asset]} ${r.tf} · bỏ lệnh ngược Bias</b></td><td class="n">${r.filtered.n}</td><td class="n ${r.filtered.sumR >= r.base.sumR ? "st-pos" : "st-neg"}">${sign(r.filtered.sumR)}R</td><td class="n ${r.filtered.maxDD <= r.base.maxDD ? "st-pos" : "st-neg"}">${num(r.filtered.maxDD, 1)}R</td></tr>`;
+    }
+    $("filter-table").innerHTML = f + "</tbody>";
+  }
+
+  // ── Giá sau mỗi vùng Bias (tính trực tiếp từ history.json) ───────────────
+  function bucketOf(sc, th) {
+    if (sc <= th.strongBearishMax) return 0;
+    if (sc <= th.bearishMax) return 1;
+    if (sc < th.bullishMin) return 2;
+    if (sc < th.strongBullishMin) return 3;
+    return 4;
+  }
+  function renderBuckets() {
+    const th = state.data.regimeThresholds, a = state.data.assets[state.bk], px = a.prices;
+    const names = [`≤ ${sign(th.strongBearishMax, 0)} (Giảm mạnh)`, `${sign(th.strongBearishMax, 0)} → ${sign(th.bearishMax, 0)} (Thiên giảm)`,
+      `${sign(th.bearishMax, 0)} → ${sign(th.bullishMin, 0)} (Trung tính)`, `${sign(th.bullishMin, 0)} → ${sign(th.strongBullishMin, 0)} (Thiên tăng)`, `≥ ${sign(th.strongBullishMin, 0)} (Tăng mạnh)`];
+    const acc = names.map(() => ({ r1: [], r5: [] }));
+    for (const r of a.daily) {
+      if (r.score == null) continue;
+      const prev = px.filter((p) => p.date < r.date), next = px.filter((p) => p.date >= r.date);
+      if (!prev.length || !next.length) continue;
+      const ref = prev[prev.length - 1].close, b = acc[bucketOf(r.score, th)];
+      b.r1.push(next[0].close / ref - 1);
+      if (next.length >= 5) b.r5.push(next[4].close / ref - 1);
+    }
+    const mean = (v) => (v.length ? v.reduce((x, y) => x + y, 0) / v.length : null);
+    const pp = (v) => (v == null ? "—" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v * 100).toFixed(2) + "%");
+    const cls = (v) => (v == null ? "" : v > 0 ? "st-pos" : "st-neg");
+    let html = `<thead><tr><th>Vùng Bias Ngày</th><th class="n">Phiên</th><th class="n">Sau 1 phiên</th><th class="n">Sau 5 phiên</th></tr></thead><tbody>`;
+    let tot = 0;
+    acc.forEach((b, i) => {
+      tot += b.r1.length;
+      const m1 = mean(b.r1), m5 = mean(b.r5);
+      html += `<tr><td>${names[i]}</td><td class="n">${b.r1.length}</td><td class="n ${cls(m1)}">${pp(m1)}</td><td class="n ${cls(m5)}">${pp(m5)}${b.r5.length && b.r5.length !== b.r1.length ? ` <small>(n=${b.r5.length})</small>` : ""}</td></tr>`;
+    });
+    $("bucket-table").innerHTML = html + "</tbody>";
+    $("bucket-tag").textContent = tot < CONFIG.minSignalsForMeaning ? "Mẫu còn nhỏ" : `${tot} phiên`;
+  }
+
   // ── Status ───────────────────────────────────────────────────────────────
   function renderStatus() {
     const lastDates = ASSET_ORDER.map((k) => (state.data.assets[k].daily.slice(-1)[0] || {}).date).filter(Boolean).sort();
@@ -421,7 +493,7 @@
   // ── Render & wiring ──────────────────────────────────────────────────────
   function renderAll() {
     ASSET_ORDER.forEach(renderKPI);
-    renderDistribution(); renderStrip(); renderPillars(); renderLog(); renderDirection(); renderStatus();
+    renderDistribution(); renderStrip(); renderPillars(); renderLog(); renderDirection(); renderSetup(); renderBuckets(); renderStatus();
     renderCharts();
   }
   function selectTab(groupAttr, value) {
@@ -437,6 +509,9 @@
       renderPillars(); renderLog(); if (typeof Chart !== "undefined") { renderPriceChart(); renderGammaChart(); }
     }));
     $("dl-csv").addEventListener("click", downloadCSV);
+    document.querySelectorAll("[data-bk]").forEach((b) => b.addEventListener("click", () => {
+      state.bk = b.dataset.bk; selectTab("bk", state.bk); if (state.data) renderBuckets();
+    }));
     const btn = $("theme-toggle");
     btn.addEventListener("click", () => setTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark", true));
   }
@@ -459,6 +534,10 @@
       const data = await res.json();
       if (!data || String(data.schemaVersion).split(".")[0] !== "1") throw new Error("schema " + data?.schemaVersion);
       state.data = data;
+      try {
+        const rs = await fetch(CONFIG.setupUrl, { cache: "no-cache" });
+        if (rs.ok) state.setup = await rs.json();
+      } catch (e) { console.warn("[stats] setup-stats missing", e); }
       renderAll();
     } catch (err) {
       console.error("[stats] load failed", err);
