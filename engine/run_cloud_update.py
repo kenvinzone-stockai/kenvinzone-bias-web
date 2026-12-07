@@ -181,6 +181,17 @@ def main():
         w, d = a["weekly"] or {}, a["daily"] or {}
         print(f"  • {k:7s} | Daily: {d.get('score')!s:>6} ({d.get('regime')!s:14s}) | Weekly: {w.get('score')!s:>6} ({w.get('regime')!s:14s})")
         
+    # 4b. Export public history for /thong-ke.html (never blocks the main update)
+    try:
+        from scripts.export_history_json import build as build_history, write as write_history
+        hist_path = REPO_ROOT / "data" / "history.json"
+        hist = build_history(db_path)
+        write_history(hist, hist_path)
+        for k, v in hist["assets"].items():
+            print(f"  • History {k:7s} | daily={len(v['daily'])} weekly={len(v['weekly'])} gamma={len(v['gamma'])}")
+    except Exception as exc:
+        print(f"[History Warning] Could not export history.json: {exc}")
+
     # Re-compress DB for Git storage
     if db_path.exists():
         print("\n[DB] Syncing database compression...")

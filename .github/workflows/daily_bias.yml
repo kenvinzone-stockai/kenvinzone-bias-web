@@ -44,7 +44,7 @@ jobs:
         run: |
           git config --local user.name "KenvinZone Quant Bot"
           git config --local user.email "bot@kenvinzone.com"
-          git add data/latest.json engine/data/market_bias.db.gz
+          git add data/latest.json data/history.json engine/data/market_bias.db.gz
           if git diff --staged --quiet; then
             echo "ℹ️ No changes detected in bias calculations."
           else

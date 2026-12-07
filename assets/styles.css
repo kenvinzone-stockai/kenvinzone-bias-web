@@ -668,7 +668,7 @@ em { font-style: normal; color: var(--text); font-weight: 600; }
   padding: 6px 11px; font-size: 12px; flex-shrink: 0;
 }
 
-@media (max-width: 1300px) {
+@media (max-width: 1440px) {
   .eco-dock { display: none; }
   .mobile-eco-strip { display: flex; }
 }
