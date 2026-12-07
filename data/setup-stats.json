@@ -1,12 +1,13 @@
 {
  "schemaVersion": "1.0",
- "generatedAt": "2026-12-07T09:39+07:00",
+ "generatedAt": "2026-12-07T09:55+07:00",
  "period": {
   "from": "2026-11-03",
   "to": "2026-12-07"
  },
  "biasThreshold": 7,
- "method": "Mô phỏng (không phải lệnh thật): chạy lại logic EA ULTIMATE trên nến M1 Exness (XAUUSDc, USTECc), vào lệnh ở giá đóng nến tín hiệu, đã trừ spread trung vị (Vàng 0.24, NQ 1.12). Nến chạm cả SL và TP tính SL trước. Bias lấy đúng bản đã publish trên bias.kenvinzone.com tại thời điểm vào lệnh (không dùng dữ liệu tương lai). Đơn vị R = bội số rủi ro ban đầu của lệnh.",
+ "engine": "ULTIMATE V1.0 · E4 (kích hoạt T-SL2 từ +0.5R) + thoát T1-MAIN · build 04/12/2026",
+ "method": "Mô phỏng (không phải lệnh thật): chạy lại logic EA ULTIMATE trên nến M1 Exness (XAUUSDc, USTECc), vào lệnh ở giá đóng nến tín hiệu, đã trừ spread trung vị (Vàng 0.24, NQ 1.12). Nến chạm cả SL và TP tính SL trước. Bias lấy đúng bản đã publish trên bias.kenvinzone.com tại thời điểm vào lệnh (không dùng dữ liệu tương lai). Đơn vị R = bội số rủi ro ban đầu của lệnh. Cập nhật mỗi sáng thứ 7.",
  "cells": [
   {
    "asset": "GOLD",

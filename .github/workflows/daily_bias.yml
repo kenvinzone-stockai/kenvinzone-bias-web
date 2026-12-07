@@ -40,11 +40,15 @@ jobs:
         run: |
           python engine/run_cloud_update.py
 
+      - name: 🗂️ Ghi lại Bias vừa publish (cho thống kê Setup × Bias)
+        run: |
+          python research/setup-sim/append_bias_snapshot.py || echo "⚠️ append_bias_snapshot lỗi — bỏ qua"
+
       - name: 🚀 Commit & Deploy to GitHub / Cloudflare Pages
         run: |
           git config --local user.name "KenvinZone Quant Bot"
           git config --local user.email "bot@kenvinzone.com"
-          git add data/latest.json data/history.json engine/data/market_bias.db.gz
+          git add data/latest.json data/history.json engine/data/market_bias.db.gz research/data/bias_snapshots.csv
           if git diff --staged --quiet; then
             echo "ℹ️ No changes detected in bias calculations."
           else
