@@ -15,14 +15,15 @@
   <link rel="icon" type="image/svg+xml" href="assets/logo-kenvinzone.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/styles.css?v=20261207-v7">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css?v=20261210-i18n">
   <link rel="stylesheet" href="assets/stats.css?v=20261207-v2">
   <script>
     (function(){try{var m=document.cookie.match(/(?:^|; )kz-theme=(light|dark)/);var s=m?m[1]:localStorage.getItem("kz-theme");if(s){document.documentElement.setAttribute("data-theme",s);}}catch(_){}})();
   </script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" defer></script>
-  <script src="assets/stats.js?v=20261207-v2" defer></script>
+  <script src="assets/i18n-en.js?v=20261210-v1" defer></script>
+  <script src="assets/stats.js?v=20261210-i18n" defer></script>
 </head>
 <body class="stats-page">
   <header class="topbar">
@@ -35,23 +36,27 @@
         </div>
       </a>
 
-      <nav class="eco-dock" aria-label="Hệ sinh thái KenvinZone">
-        <a href="https://kenvinzone.com/" class="eco-tab">🏠 Trang chủ</a>
+      <nav class="eco-dock" aria-label="Hệ sinh thái KenvinZone" data-i18n-aria="aria_eco">
+        <a href="https://kenvinzone.com/" class="eco-tab" data-i18n="nav_home">🏠 Trang chủ</a>
         <a href="https://aurora.kenvinzone.com/" class="eco-tab">⚡ AURORA</a>
         <a href="https://ultimate.kenvinzone.com/" class="eco-tab">👑 ULTIMATE</a>
         <a href="https://babybump.kenvinzone.com/" class="eco-tab">⛈ BABYBUMP</a>
-        <a href="https://gold-nasdaq.kenvinzone.com/" class="eco-tab">📊 Chiến lược 4H</a>
+        <a href="https://gold-nasdaq.kenvinzone.com/" class="eco-tab" data-i18n="nav_4h">📊 Chiến lược 4H</a>
         <a href="index.html" class="eco-tab">🧭 Daily Bias</a>
-        <a href="thong-ke.html" class="eco-tab active" aria-current="page">📈 Thống kê</a>
+        <a href="thong-ke.html" class="eco-tab active" aria-current="page" data-i18n="nav_stats">📈 Thống kê</a>
         <a href="https://prop.kenvinzone.com/" class="eco-tab gold">🏆 Prop Hub</a>
       </nav>
 
       <div class="topbar-right">
         <div class="status" id="status">
           <span class="pulse" aria-hidden="true"></span>
-          <span id="status-text">Đang tải dữ liệu…</span>
+          <span id="status-text" data-i18n="status_loading">Đang tải dữ liệu…</span>
         </div>
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Đổi giao diện sáng/tối" title="Đổi giao diện sáng/tối">
+        <div class="seg kz-hd-lang" id="kz-page-lang" role="tablist" aria-label="Ngôn ngữ trang" data-i18n-aria="aria_lang_page">
+        <button type="button" role="tab" data-kz-lang="vi" aria-selected="true">VI</button>
+        <button type="button" role="tab" data-kz-lang="en" aria-selected="false">EN</button>
+      </div>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Đổi giao diện sáng/tối" title="Đổi giao diện sáng/tối" data-i18n-aria="aria_theme" data-i18n-title="aria_theme">
           <svg class="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
           <svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
         </button>
@@ -59,10 +64,10 @@
     </div>
   </header>
 
-  <nav class="mobile-eco-strip" aria-label="Hệ sinh thái KenvinZone (Mobile)">
+  <nav class="mobile-eco-strip" aria-label="Hệ sinh thái KenvinZone (Mobile)" data-i18n-aria="aria_eco_mobile">
     <a href="index.html" class="eco-tab">🧭 Daily Bias</a>
-    <a href="thong-ke.html" class="eco-tab active" aria-current="page">📈 Thống kê</a>
-    <a href="https://gold-nasdaq.kenvinzone.com/" class="eco-tab">📊 Chiến lược 4H</a>
+    <a href="thong-ke.html" class="eco-tab active" aria-current="page" data-i18n="nav_stats">📈 Thống kê</a>
+    <a href="https://gold-nasdaq.kenvinzone.com/" class="eco-tab" data-i18n="nav_4h">📊 Chiến lược 4H</a>
     <a href="https://aurora.kenvinzone.com/" class="eco-tab">⚡ AURORA</a>
     <a href="https://ultimate.kenvinzone.com/" class="eco-tab">👑 ULTIMATE</a>
     <a href="https://babybump.kenvinzone.com/" class="eco-tab">⛈ BABYBUMP</a>
@@ -73,120 +78,120 @@
   <div class="shell">
     <section class="st-intro" aria-labelledby="st-title">
       <div>
-        <h1 id="st-title">Nhật ký Market Bias</h1>
-        <p class="st-lede">Mọi điểm Bias của Vàng và Nasdaq 100 kể từ ngày <span id="since">26/10/2026</span>, công khai từng phiên. Số liệu do engine tính và tự cập nhật mỗi sáng, không chỉnh sửa lại về sau.</p>
+        <h1 id="st-title" data-i18n="st_title">Nhật ký Market Bias</h1>
+        <p class="st-lede" data-i18n="st_lede">Mọi điểm Bias của Vàng và Nasdaq 100 kể từ ngày <span id="since">26/10/2026</span>, công khai từng phiên. Số liệu do engine tính và tự cập nhật mỗi sáng, không chỉnh sửa lại về sau.</p>
       </div>
       <div class="st-controls">
-        <span class="st-ctl-label" id="tf-label-txt">Khung thời gian</span>
+        <span class="st-ctl-label" id="tf-label-txt" data-i18n="st_tf_label">Khung thời gian</span>
         <div class="seg" role="tablist" aria-labelledby="tf-label-txt">
-          <button role="tab" data-tf="daily" aria-selected="true">Ngày</button>
-          <button role="tab" data-tf="weekly" aria-selected="false">Tuần</button>
+          <button role="tab" data-tf="daily" aria-selected="true" data-i18n="tf_daily">Ngày</button>
+          <button role="tab" data-tf="weekly" aria-selected="false" data-i18n="tf_weekly">Tuần</button>
         </div>
       </div>
     </section>
 
     <main class="st-grid">
-      <section class="card st-kpi" id="kpi-GOLD" aria-label="Tổng hợp Vàng"></section>
-      <section class="card st-kpi" id="kpi-NASDAQ" aria-label="Tổng hợp Nasdaq 100"></section>
+      <section class="card st-kpi" id="kpi-GOLD" aria-label="Tổng hợp Vàng" data-i18n-aria="aria_kpi_gold"></section>
+      <section class="card st-kpi" id="kpi-NASDAQ" aria-label="Tổng hợp Nasdaq 100" data-i18n-aria="aria_kpi_nq"></section>
 
       <section class="card st-wide" aria-labelledby="c1-title">
         <div class="card-head">
-          <h2 id="c1-title">Điểm Bias theo thời gian</h2>
+          <h2 id="c1-title" data-i18n="c1_title">Điểm Bias theo thời gian</h2>
           <div class="st-legend" id="legend-score"></div>
         </div>
-        <div class="st-chart st-chart-lg"><canvas id="chart-score" role="img" aria-label="Biểu đồ đường điểm Bias của Vàng và Nasdaq 100"></canvas></div>
-        <p class="note">Nền tô màu là vùng Regime theo ngưỡng của engine: Trung tính <span id="band-neutral">−7 → +7</span>, Thiên tăng/giảm đến ±15, Mạnh từ ±15. Thang đo đầy đủ là −100 → +100.</p>
+        <div class="st-chart st-chart-lg"><canvas id="chart-score" role="img" aria-label="Biểu đồ đường điểm Bias của Vàng và Nasdaq 100" data-i18n-aria="c1_aria"></canvas></div>
+        <p class="note" data-i18n="c1_note">Nền tô màu là vùng Regime theo ngưỡng của engine: Trung tính <span id="band-neutral">−7 → +7</span>, Thiên tăng/giảm đến ±15, Mạnh từ ±15. Thang đo đầy đủ là −100 → +100.</p>
       </section>
 
       <section class="card st-half" aria-labelledby="c2-title">
-        <div class="card-head"><h2 id="c2-title">Phân bố Regime</h2><span class="h-hint" id="dist-hint">số phiên</span></div>
+        <div class="card-head"><h2 id="c2-title" data-i18n="c2_title">Phân bố Regime</h2><span class="h-hint" id="dist-hint" data-i18n="c2_hint">số phiên</span></div>
         <div id="regime-dist" class="st-dist"></div>
         <div class="st-keys" id="regime-keys"></div>
       </section>
 
       <section class="card st-half" aria-labelledby="c3-title">
-        <div class="card-head"><h2 id="c3-title">Regime từng phiên</h2><span class="h-hint">di chuột để xem ngày</span></div>
+        <div class="card-head"><h2 id="c3-title" data-i18n="c3_title">Regime từng phiên</h2><span class="h-hint" data-i18n="c3_hint">di chuột để xem ngày</span></div>
         <div id="regime-strip" class="st-strip"></div>
       </section>
 
       <section class="card st-wide" id="setup" aria-labelledby="c9-title">
         <div class="card-head">
-          <h2 id="c9-title">Setup AURORA × Bias <span class="h-sub">lợi nhuận trung bình mỗi lệnh</span></h2>
-          <span class="tag warn">Mô phỏng · không phải lệnh thật</span>
+          <h2 id="c9-title" data-i18n="c9_title">Setup AURORA × Bias <span class="h-sub">lợi nhuận trung bình mỗi lệnh</span></h2>
+          <span class="tag warn" data-i18n="tag_sim_not_live">Mô phỏng · không phải lệnh thật</span>
         </div>
-        <p class="note st-mt0">Cùng một tín hiệu, vào lệnh <b>cùng chiều</b> Bias và <b>ngược chiều</b> Bias cho kết quả khác nhau thế nào. Đơn vị R là bội số rủi ro ban đầu của lệnh (+0.10R = trung bình mỗi lệnh lời 10% mức rủi ro). Ô mờ là dưới <span class="js-minn">30</span> lệnh, chưa đủ để kết luận.</p>
+        <p class="note st-mt0" data-i18n="c9_note">Cùng một tín hiệu, vào lệnh <b>cùng chiều</b> Bias và <b>ngược chiều</b> Bias cho kết quả khác nhau thế nào. Đơn vị R là bội số rủi ro ban đầu của lệnh (+0.10R = trung bình mỗi lệnh lời 10% mức rủi ro). Ô mờ là dưới <span class="js-minn">30</span> lệnh, chưa đủ để kết luận.</p>
         <div class="st-table-wrap"><table class="st-table st-setup" id="setup-table"></table></div>
         <p class="note" id="setup-period">—</p>
       </section>
 
       <section class="card st-half" aria-labelledby="c10-title">
-        <div class="card-head"><h2 id="c10-title">Bỏ lệnh BabyBump ngược Bias</h2><span class="tag warn">Mô phỏng</span></div>
-        <p class="note st-mt0">So sánh khi giữ mọi tín hiệu BabyBump và khi bỏ những lệnh đi ngược Bias Ngày lúc |Bias| ≥ <span class="js-th">7</span>. DD là mức sụt giảm lớn nhất tính bằng R.</p>
+        <div class="card-head"><h2 id="c10-title" data-i18n="c10_title">Bỏ lệnh BabyBump ngược Bias</h2><span class="tag warn" data-i18n="tag_sim">Mô phỏng</span></div>
+        <p class="note st-mt0" data-i18n="c10_note">So sánh khi giữ mọi tín hiệu BabyBump và khi bỏ những lệnh đi ngược Bias Ngày lúc |Bias| ≥ <span class="js-th">7</span>. DD là mức sụt giảm lớn nhất tính bằng R.</p>
         <div class="st-table-wrap"><table class="st-table" id="filter-table"></table></div>
       </section>
 
       <section class="card st-half" aria-labelledby="c11-title">
-        <div class="card-head"><h2 id="c11-title">Giá đi thế nào sau mỗi vùng Bias</h2><span class="tag warn" id="bucket-tag">Mẫu còn nhỏ</span></div>
-        <div class="seg st-mb" role="tablist" aria-label="Tài sản cho bảng vùng Bias">
-          <button role="tab" data-bk="GOLD" aria-selected="true">Vàng</button>
+        <div class="card-head"><h2 id="c11-title" data-i18n="c11_title">Giá đi thế nào sau mỗi vùng Bias</h2><span class="tag warn" id="bucket-tag" data-i18n="tag_small_sample">Mẫu còn nhỏ</span></div>
+        <div class="seg st-mb" role="tablist" aria-label="Tài sản cho bảng vùng Bias" data-i18n-aria="aria_bucket_asset">
+          <button role="tab" data-bk="GOLD" aria-selected="true" data-i18n="asset_gold">Vàng</button>
           <button role="tab" data-bk="NASDAQ" aria-selected="false">Nasdaq 100</button>
         </div>
         <div class="st-table-wrap"><table class="st-table" id="bucket-table"></table></div>
-        <p class="note">Biến động giá trung bình từ giá đóng cửa trước ngày publish đến 1 và 5 phiên sau, theo vùng điểm Bias Ngày. Bias là bộ lọc bối cảnh cho setup, không phải tín hiệu dự báo giá; các cửa sổ 5 phiên chồng lên nhau nên không độc lập.</p>
+        <p class="note" data-i18n="c11_note">Biến động giá trung bình từ giá đóng cửa trước ngày publish đến 1 và 5 phiên sau, theo vùng điểm Bias Ngày. Bias là bộ lọc bối cảnh cho setup, không phải tín hiệu dự báo giá; các cửa sổ 5 phiên chồng lên nhau nên không độc lập.</p>
       </section>
 
-      <section class="st-asset-head st-wide" aria-label="Chọn tài sản">
-        <h2>Chi tiết theo tài sản</h2>
+      <section class="st-asset-head st-wide" aria-label="Chọn tài sản" data-i18n-aria="aria_detail_asset">
+        <h2 data-i18n="st_detail_title">Chi tiết theo tài sản</h2>
         <div class="seg" role="tablist" aria-label="Tài sản">
-          <button role="tab" data-asset="GOLD" aria-selected="true">Vàng</button>
+          <button role="tab" data-asset="GOLD" aria-selected="true" data-i18n="asset_gold">Vàng</button>
           <button role="tab" data-asset="NASDAQ" aria-selected="false">Nasdaq 100</button>
         </div>
       </section>
 
       <section class="card st-half" aria-labelledby="c4-title">
-        <div class="card-head"><h2 id="c4-title">Trụ cột đóng góp</h2><span class="h-hint">điểm cộng vào tổng</span></div>
+        <div class="card-head"><h2 id="c4-title" data-i18n="c4_title">Trụ cột đóng góp</h2><span class="h-hint" data-i18n="c4_hint">điểm cộng vào tổng</span></div>
         <div class="st-legend" id="legend-pillars"></div>
         <ul class="st-pillars" id="pillars"></ul>
       </section>
 
       <section class="card st-half" aria-labelledby="c5-title">
-        <div class="card-head"><h2 id="c5-title">Giá <span class="h-sub" id="price-label">—</span></h2><span class="h-hint" id="price-unit">—</span></div>
-        <div class="st-chart"><canvas id="chart-price" role="img" aria-label="Biểu đồ giá, mỗi chấm tô màu theo Regime của phiên đó"></canvas></div>
-        <p class="note">Mỗi chấm là một phiên có điểm Bias, tô màu theo Regime của phiên đó.</p>
+        <div class="card-head"><h2 id="c5-title"><span data-i18n="c5_title_prefix">Giá </span><span class="h-sub" id="price-label">—</span></h2><span class="h-hint" id="price-unit">—</span></div>
+        <div class="st-chart"><canvas id="chart-price" role="img" aria-label="Biểu đồ giá, mỗi chấm tô màu theo Regime của phiên đó" data-i18n-aria="c5_aria"></canvas></div>
+        <p class="note" data-i18n="c5_note">Mỗi chấm là một phiên có điểm Bias, tô màu theo Regime của phiên đó.</p>
       </section>
 
       <section class="card st-wide" aria-labelledby="c6-title">
-        <div class="card-head"><h2 id="c6-title">Mốc Gamma options <span class="h-sub" id="gamma-und">—</span></h2><div class="st-legend" id="legend-gamma"></div></div>
-        <div class="st-chart"><canvas id="chart-gamma" role="img" aria-label="Biểu đồ Put Wall, Call Wall, Gamma Flip và giá ETF"></canvas></div>
-        <p class="note">Đơn vị là giá ETF (<span id="gamma-und2">—</span>), kỳ đáo hạn gần nhất của mỗi ngày.</p>
+        <div class="card-head"><h2 id="c6-title"><span data-i18n="c6_title_prefix">Mốc Gamma options </span><span class="h-sub" id="gamma-und">—</span></h2><div class="st-legend" id="legend-gamma"></div></div>
+        <div class="st-chart"><canvas id="chart-gamma" role="img" aria-label="Biểu đồ Put Wall, Call Wall, Gamma Flip và giá ETF" data-i18n-aria="c6_aria"></canvas></div>
+        <p class="note" data-i18n="c6_note">Đơn vị là giá ETF (<span id="gamma-und2">—</span>), kỳ đáo hạn gần nhất của mỗi ngày.</p>
       </section>
 
       <section class="card st-wide" id="direction-card" hidden aria-labelledby="c7-title">
-        <div class="card-head"><h2 id="c7-title">Kiểm định hướng</h2><span class="tag warn">Mẫu còn nhỏ</span></div>
-        <p class="note st-mt0">Bias có cùng chiều với giá sau đó không? Giá tham chiếu là giá đóng cửa gần nhất trước ngày publish. Phiên Trung tính không tính.</p>
+        <div class="card-head"><h2 id="c7-title" data-i18n="c7_title">Kiểm định hướng</h2><span class="tag warn" data-i18n="tag_small_sample">Mẫu còn nhỏ</span></div>
+        <p class="note st-mt0" data-i18n="c7_note">Bias có cùng chiều với giá sau đó không? Giá tham chiếu là giá đóng cửa gần nhất trước ngày publish. Phiên Trung tính không tính.</p>
         <div class="st-table-wrap"><table class="st-table" id="direction-table"></table></div>
-        <p class="note">Dưới 30 tín hiệu thì tỷ lệ này chưa có ý nghĩa thống kê. Chỉ dùng để theo dõi.</p>
+        <p class="note" data-i18n="c7_note2">Dưới 30 tín hiệu thì tỷ lệ này chưa có ý nghĩa thống kê. Chỉ dùng để theo dõi.</p>
       </section>
 
       <section class="card st-wide" aria-labelledby="c12-title">
         <details class="st-method">
-          <summary><h2 id="c12-title">Phương pháp &amp; giới hạn</h2></summary>
+          <summary><h2 id="c12-title" data-i18n="c12_title">Phương pháp &amp; giới hạn</h2></summary>
           <ul>
-            <li><b>Điểm Bias, Regime, trụ cột, Gamma:</b> dữ liệu thật do engine tính mỗi sáng, giữ nguyên như đã publish, không chỉnh sửa về sau.</li>
-            <li><b>Setup AURORA × Bias:</b> <span id="method-text">—</span></li>
-            <li><b>Không phải kết quả tài khoản:</b> mô phỏng không tính trượt giá khi có tin, giãn spread, gap cuối tuần hay giới hạn khối lượng của sàn. Kết quả thật thường kém hơn mô phỏng.</li>
-            <li><b>Cỡ mẫu:</b> mỗi con số đi kèm số lệnh hoặc số phiên. Dưới 30 thì chỉ dùng để theo dõi, chưa đủ để kết luận. Hiệu quả trong quá khứ không bảo đảm kết quả tương lai.</li>
-            <li><b>Cập nhật:</b> điểm Bias cập nhật tự động mỗi sáng; bảng mô phỏng cập nhật định kỳ khi có thêm dữ liệu nến (ghi rõ giai đoạn ở dưới bảng).</li>
+            <li data-i18n="c12_li1"><b>Điểm Bias, Regime, trụ cột, Gamma:</b> dữ liệu thật do engine tính mỗi sáng, giữ nguyên như đã publish, không chỉnh sửa về sau.</li>
+            <li><span data-i18n="c12_li2_prefix"><b>Setup AURORA × Bias:</b> </span><span id="method-text">—</span></li>
+            <li data-i18n="c12_li3"><b>Không phải kết quả tài khoản:</b> mô phỏng không tính trượt giá khi có tin, giãn spread, gap cuối tuần hay giới hạn khối lượng của sàn. Kết quả thật thường kém hơn mô phỏng.</li>
+            <li data-i18n="c12_li4"><b>Cỡ mẫu:</b> mỗi con số đi kèm số lệnh hoặc số phiên. Dưới 30 thì chỉ dùng để theo dõi, chưa đủ để kết luận. Hiệu quả trong quá khứ không bảo đảm kết quả tương lai.</li>
+            <li data-i18n="c12_li5"><b>Cập nhật:</b> điểm Bias cập nhật tự động mỗi sáng; bảng mô phỏng cập nhật định kỳ khi có thêm dữ liệu nến (ghi rõ giai đoạn ở dưới bảng).</li>
           </ul>
         </details>
       </section>
 
       <section class="card st-wide" aria-labelledby="c8-title">
         <div class="card-head">
-          <h2 id="c8-title">Nhật ký từng phiên <span class="h-sub" id="log-sub">—</span></h2>
+          <h2 id="c8-title"><span data-i18n="c8_title_prefix">Nhật ký từng phiên </span><span class="h-sub" id="log-sub">—</span></h2>
           <div class="st-actions">
-            <button class="st-btn" type="button" id="dl-csv">Tải CSV</button>
-            <a class="st-btn ghost" href="data/history.json" download>Tải JSON</a>
+            <button class="st-btn" type="button" id="dl-csv" data-i18n="btn_csv">Tải CSV</button>
+            <a class="st-btn ghost" href="data/history.json" download data-i18n="btn_json">Tải JSON</a>
           </div>
         </div>
         <div class="st-table-wrap"><table class="st-table" id="log-table"></table></div>
@@ -194,12 +199,12 @@
     </main>
 
     <footer class="footer">
-      <p>Dữ liệu định lượng phục vụ mục đích giáo dục, không phải khuyến nghị đầu tư tài chính.</p>
-      <p class="fine">Điểm số và Regime do engine Python của Market Bias Platform tính từ FRED, CFTC, SPDR, CBOE. AI không tham gia chấm điểm. Xuất lúc <span id="generated">—</span>.</p>
-      <p class="fine"><a href="index.html">Về Daily Bias</a> · <a href="https://kenvinzone.com">kenvinzone.com</a> · <a href="https://t.me/kenvinzone" target="_blank" rel="noopener">Telegram Community</a></p>
+      <p data-i18n="footer_disclaimer">Dữ liệu định lượng phục vụ mục đích giáo dục, không phải khuyến nghị đầu tư tài chính.</p>
+      <p class="fine" data-i18n="footer_fine_stats">Điểm số và Regime do engine Python của Market Bias Platform tính từ FRED, CFTC, SPDR, CBOE. AI không tham gia chấm điểm. Xuất lúc <span id="generated">—</span>.</p>
+      <p class="fine"><a href="index.html" data-i18n="footer_back_bias">Về Daily Bias</a> · <a href="https://kenvinzone.com">kenvinzone.com</a> · <a href="https://t.me/kenvinzone" target="_blank" rel="noopener">Telegram Community</a></p>
     </footer>
   </div>
 
-  <noscript><p class="footer">Trang cần JavaScript để hiển thị dữ liệu.</p></noscript>
+  <noscript><p class="footer" data-i18n="noscript_msg">Trang cần JavaScript để hiển thị dữ liệu.</p></noscript>
 </body>
 </html>
