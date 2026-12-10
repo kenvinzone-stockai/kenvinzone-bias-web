@@ -27,45 +27,68 @@
     gauge: { knee: 35, kneeShare: 0.75 },
   };
 
+  // ── i18n helper ───────────────────────────────────────────────────────────
+  const getLang = () => (window.kzBiasI18n ? window.kzBiasI18n.getLang() : state.lang);
+  const t = (vi, en) => (getLang() === "en" ? en : vi);
+
   // ── Regime dictionary (5 engine regimes + insufficient data) ──────────────
   const REGIMES = {
     "Strong Bullish": {
-      key: "sbull", vi: "Tăng mạnh", color: "var(--r-sbull)",
+      key: "sbull", vi: "Tăng mạnh", en: "Strong Bullish", color: "var(--r-sbull)",
       playbook: "Ưu tiên setup BUY của AURORA khi giá hồi về hỗ trợ / Put Wall. Không Sell chặn đầu xu hướng.",
+      playbookEn: "Favor AURORA BUY setups on pullbacks to support / Put Wall. Do not fade the trend with shorts.",
       gamma: "Giá hồi về gần Put Wall hoặc giữ trên Gamma Flip",
+      gammaEn: "Price pulls back near Put Wall or holds above Gamma Flip",
       action: "Chờ AURORA kích hoạt Buy M15/H1, trailing ATR, rủi ro cố định 1R.",
+      actionEn: "Wait for AURORA M15/H1 Buy confirmation, trail with ATR, fixed 1R risk.",
     },
     "Bullish": {
-      key: "bull", vi: "Thiên tăng", color: "var(--r-bull)",
+      key: "bull", vi: "Thiên tăng", en: "Bullish", color: "var(--r-bull)",
       playbook: "Thiên về BUY với khối lượng tiêu chuẩn. Chỉ vào lệnh khi AURORA xác nhận, bỏ qua tín hiệu Sell ngược chiều.",
+      playbookEn: "Lean BUY with standard size. Enter only on AURORA confirmation; skip counter-trend Sell signals.",
       gamma: "Giá trên Gamma Flip, chưa chạm Call Wall",
+      gammaEn: "Price above Gamma Flip, below Call Wall",
       action: "Buy theo xác nhận AURORA, chốt từng phần khi tiệm cận Call Wall.",
+      actionEn: "Buy on AURORA confirmation, scale out approaching Call Wall.",
     },
     "Neutral": {
-      key: "neutral", vi: "Trung tính", color: "var(--r-neutral)",
+      key: "neutral", vi: "Trung tính", en: "Neutral", color: "var(--r-neutral)",
       playbook: "Dòng tiền giằng co: giảm ~50% khối lượng, scalp trong biên Put Wall – Call Wall, không đánh breakout, không giữ lệnh qua đêm.",
+      playbookEn: "Conflicting flows: cut size ~50%, scalp inside Put Wall – Call Wall, avoid breakouts and overnight holds.",
       gamma: "Giá kẹp giữa Put Wall và Call Wall",
+      gammaEn: "Price pinned between Put Wall and Call Wall",
       action: "Scalp đảo chiều tại biên, chốt lời nhanh, đứng ngoài nếu AURORA không rõ màu.",
+      actionEn: "Fade range edges, take quick profits, stay flat if AURORA shows no clear direction.",
     },
     "Bearish": {
-      key: "bear", vi: "Thiên giảm", color: "var(--r-bear)",
+      key: "bear", vi: "Thiên giảm", en: "Bearish", color: "var(--r-bear)",
       playbook: "Thiên về SELL với khối lượng tiêu chuẩn. Không bắt đáy; chỉ vào lệnh khi AURORA xác nhận.",
+      playbookEn: "Lean SELL with standard size. Do not catch falling knives; enter only on AURORA confirmation.",
       gamma: "Giá dưới Gamma Flip, chưa chạm Put Wall",
+      gammaEn: "Price below Gamma Flip, above Put Wall",
       action: "Sell theo xác nhận AURORA, chốt từng phần khi tiệm cận Put Wall.",
+      actionEn: "Sell on AURORA confirmation, scale out approaching Put Wall.",
     },
     "Strong Bearish": {
-      key: "sbear", vi: "Giảm mạnh", color: "var(--r-sbear)",
+      key: "sbear", vi: "Giảm mạnh", en: "Strong Bearish", color: "var(--r-sbear)",
       playbook: "Ưu tiên setup SELL của AURORA khi giá hồi lên kháng cự / Call Wall. Tuyệt đối không bắt đáy.",
+      playbookEn: "Favor AURORA SELL setups on rallies to resistance / Call Wall. Never try to pick the bottom.",
       gamma: "Giá hồi lên gần Call Wall hoặc dưới Gamma Flip",
+      gammaEn: "Price rallies near Call Wall or holds below Gamma Flip",
       action: "Chờ AURORA kích hoạt Sell M15/H1, trailing ATR, rủi ro cố định 1R.",
+      actionEn: "Wait for AURORA M15/H1 Sell confirmation, trail with ATR, fixed 1R risk.",
     },
     "Insufficient Data": {
-      key: "na", vi: "Thiếu dữ liệu", color: "var(--r-na)",
+      key: "na", vi: "Thiếu dữ liệu", en: "Insufficient Data", color: "var(--r-na)",
       playbook: "Engine chưa đủ dữ liệu để chấm điểm. Đứng ngoài hoặc chỉ dùng khung thời gian khác.",
-      gamma: "—", action: "—",
+      playbookEn: "Insufficient engine data to score. Stay flat or reference the other timeframe.",
+      gamma: "—", gammaEn: "—", action: "—", actionEn: "—",
     },
   };
   const MATRIX_ORDER = ["Strong Bullish", "Bullish", "Neutral", "Bearish", "Strong Bearish"];
+
+  const ASSET_EN = { GOLD: "Gold", SPX: "S&P 500", NASDAQ: "Nasdaq 100" };
+  const assetLabel = (key, a) => (getLang() === "en" ? (ASSET_EN[key] || (a && a.label) || key) : ((a && a.label) || key));
 
   const CATEGORY_VI = {
     liquidity: "Thanh khoản Fed", rates: "Lãi suất & Lạm phát", usd: "Sức mạnh USD",
@@ -73,15 +96,33 @@
     positioning: "Vị thế CFTC COT", flows: "Dòng tiền ETF", gold_specific: "Đặc thù Vàng",
     seasonality: "Mùa vụ", technical: "Kỹ thuật",
   };
+  const CATEGORY_EN = {
+    liquidity: "Fed Liquidity", rates: "Rates & Inflation", usd: "USD Strength",
+    risk: "Risk Sentiment", breadth: "Market Breadth", options: "Options / Gamma",
+    positioning: "CFTC COT Positioning", flows: "ETF Flows", gold_specific: "Gold-Specific",
+    seasonality: "Seasonality", technical: "Technicals",
+  };
   const DRIVER_VI = {
     us_m2: "Cung tiền M2", us_10y_real_yield: "Lợi suất thực 10Y", us_5y_real_yield: "Lợi suất thực 5Y",
     usd_directional_pressure: "Áp lực USD", move_index: "MOVE Index", hy_oas: "HY OAS spread",
     cot_gold_trend: "COT Vàng", gold_silver_ratio: "Tỷ lệ Vàng/Bạc", copper_gold_ratio: "Tỷ lệ Đồng/Vàng",
     gold_spx_divergence: "Phân kỳ Vàng–SPX", vix: "VIX", net_liquidity: "Net Liquidity",
   };
+  const DRIVER_EN = {
+    us_m2: "US M2 Money Supply", us_10y_real_yield: "10Y Real Yield", us_5y_real_yield: "5Y Real Yield",
+    usd_directional_pressure: "USD Directional Pressure", move_index: "MOVE Index", hy_oas: "HY OAS Spread",
+    cot_gold_trend: "Gold COT Trend", gold_silver_ratio: "Gold/Silver Ratio", copper_gold_ratio: "Copper/Gold Ratio",
+    gold_spx_divergence: "Gold–SPX Divergence", vix: "VIX", net_liquidity: "Net Liquidity",
+  };
 
   // ── State ─────────────────────────────────────────────────────────────────
-  const state = { data: null, setup: null, asset: "GOLD", tf: "weekly", lang: "vi" };
+  const state = {
+    data: null,
+    setup: null,
+    asset: "GOLD",
+    tf: "weekly",
+    lang: window.kzBiasI18n ? window.kzBiasI18n.getLang() : "vi",
+  };
   const $ = (id) => document.getElementById(id);
 
   // ── Formatting ────────────────────────────────────────────────────────────
@@ -93,8 +134,12 @@
     const [y, m, d] = iso.slice(0, 10).split("-");
     return `${d}/${m}/${y}`;
   };
-  const humanize = (k) => (DRIVER_VI[k] || CATEGORY_VI[k] || String(k || "").replace(/_/g, " "));
+  const humanize = (k) => {
+    if (getLang() === "en") return DRIVER_EN[k] || CATEGORY_EN[k] || String(k || "").replace(/_/g, " ");
+    return DRIVER_VI[k] || CATEGORY_VI[k] || String(k || "").replace(/_/g, " ");
+  };
   const regimeOf = (name) => REGIMES[name] || REGIMES["Insufficient Data"];
+  const regimeLabel = (r) => (getLang() === "en" ? r.en : r.vi);
 
   // Age in hours of a YYYY-MM-DD date (treated as end of that day, UTC+7).
   function ageHours(isoDate) {
@@ -113,8 +158,8 @@
   }
   const angleOf = (s) => gaugeFrac(s) * 90; // degrees from vertical
   function pt(deg, r) {
-    const t = (deg * Math.PI) / 180;
-    return [CX + r * Math.sin(t), CY - r * Math.cos(t)];
+    const rad = (deg * Math.PI) / 180;
+    return [CX + r * Math.sin(rad), CY - r * Math.cos(rad)];
   }
   function arc(s0, s1, r) {
     const [x0, y0] = pt(angleOf(s0), r), [x1, y1] = pt(angleOf(s1), r);
@@ -148,9 +193,9 @@
       const [x0, y0] = pt(deg, R - 9), [x1, y1] = pt(deg, R + 9);
       ticks.appendChild(svgEl("line", { x1: x0, y1: y0, x2: x1, y2: y1, class: "tick" }));
       const [lx, ly] = pt(deg, R + 24);
-      const t = svgEl("text", { x: lx, y: ly + 3, class: "tick-label" });
-      t.textContent = m > 0 ? "+" + m : String(m);
-      ticks.appendChild(t);
+      const txtEl = svgEl("text", { x: lx, y: ly + 3, class: "tick-label" });
+      txtEl.textContent = m > 0 ? "+" + m : String(m);
+      ticks.appendChild(txtEl);
     }
   }
 
@@ -166,7 +211,7 @@
       b.className = "asset-tab";
       b.setAttribute("role", "tab");
       b.setAttribute("aria-selected", String(key === state.asset));
-      b.innerHTML = `<span>${a.label}</span><span class="mini" style="color:${regimeOf(w && w.regime).color}">${fmtScore(w && w.score)}</span>`;
+      b.innerHTML = `<span>${assetLabel(key, a)}</span><span class="mini" style="color:${regimeOf(w && w.regime).color}">${fmtScore(w && w.score)}</span>`;
       b.addEventListener("click", () => { state.asset = key; syncHash(); renderAll(); });
       nav.appendChild(b);
     }
@@ -177,10 +222,10 @@
     const b = a[state.tf];
     const r = regimeOf(b && b.regime);
     document.documentElement.style.setProperty("--accent", r.color);
-    $("tf-label").textContent = state.tf === "weekly" ? "khung Tuần" : "khung Ngày";
+    $("tf-label").textContent = state.tf === "weekly" ? t("khung Tuần", "Weekly timeframe") : t("khung Ngày", "Daily timeframe");
     $("score").textContent = fmtScore(b && b.score);
-    $("regime-pill").textContent = r.vi;
-    $("playbook-text").textContent = r.playbook;
+    $("regime-pill").textContent = regimeLabel(r);
+    $("playbook-text").textContent = t(r.playbook, r.playbookEn);
     const deg = b && b.score != null ? angleOf(b.score) : 0;
     $("gauge-needle").style.transform = `rotate(${deg}deg)`;
     $("score-change").textContent = b && b.scoreChange != null ? fmtScore(b.scoreChange) : "—";
@@ -192,7 +237,7 @@
 
   function renderDivergence() {
     const a = state.data.assets[state.asset];
-    const rows = [["Tuần", a.weekly], ["Ngày", a.daily]];
+    const rows = [[t("Tuần", "Weekly"), a.weekly], [t("Ngày", "Daily"), a.daily]];
     $("dv-bars").innerHTML = rows.map(([lbl, b]) => {
       const r = regimeOf(b && b.regime);
       const f = gaugeFrac((b && b.score) || 0) * 50;
@@ -204,17 +249,29 @@
     const d = a.divergence || {};
     const tag = $("dv-status");
     if (d.status === "DIVERGENCE") {
-      tag.textContent = "Lệch pha"; tag.className = "tag warn";
+      tag.textContent = t("Lệch pha", "Divergent"); tag.className = "tag warn";
       const wUp = d.weeklyScore > 0;
       $("dv-note").textContent = wUp
-        ? "Tuần nghiêng tăng nhưng Ngày đang chịu áp lực giảm: không FOMO Buy đuổi, chờ giá kiểm định hỗ trợ rồi mới theo sóng tuần."
-        : "Tuần nghiêng giảm nhưng Ngày đang hồi: không bắt đáy theo nhịp hồi, chờ giá chạm kháng cự để theo sóng tuần.";
+        ? t(
+            "Tuần nghiêng tăng nhưng Ngày đang chịu áp lực giảm: không FOMO Buy đuổi, chờ giá kiểm định hỗ trợ rồi mới theo sóng tuần.",
+            "Weekly leans bullish while Daily faces selling pressure: avoid chasing highs; wait for support retests to align with the weekly trend."
+          )
+        : t(
+            "Tuần nghiêng giảm nhưng Ngày đang hồi: không bắt đáy theo nhịp hồi, chờ giá chạm kháng cự để theo sóng tuần.",
+            "Weekly leans bearish while Daily bounces: avoid buying the bounce; wait for resistance retests to align with the weekly trend."
+          );
     } else if (d.status === "ALIGNED") {
-      tag.textContent = "Đồng pha"; tag.className = "tag ok";
-      $("dv-note").textContent = "Tuần và Ngày cùng chiều: ưu tiên tín hiệu AURORA thuận theo hướng chung.";
+      tag.textContent = t("Đồng pha", "Aligned"); tag.className = "tag ok";
+      $("dv-note").textContent = t(
+        "Tuần và Ngày cùng chiều: ưu tiên tín hiệu AURORA thuận theo hướng chung.",
+        "Weekly and Daily are aligned: favor AURORA setups in the shared direction."
+      );
     } else {
-      tag.textContent = "Chưa đủ dữ liệu"; tag.className = "tag";
-      $("dv-note").textContent = "Chưa đủ dữ liệu hai khung để so sánh.";
+      tag.textContent = t("Chưa đủ dữ liệu", "Insufficient data"); tag.className = "tag";
+      $("dv-note").textContent = t(
+        "Chưa đủ dữ liệu hai khung để so sánh.",
+        "Not enough data on both timeframes to compare."
+      );
     }
   }
 
@@ -226,11 +283,15 @@
       const v = c.contribution || 0;
       const w = (Math.abs(v) / maxAbs) * 50;
       const col = v >= 0 ? "var(--r-sbull)" : "var(--r-sbear)";
-      return `<li title="Trọng số ${fmtPct(c.weight)} · điểm thô ${fmtScore(c.rawScore)}">
+      const titleTxt = t(
+        `Trọng số ${fmtPct(c.weight)} · điểm thô ${fmtScore(c.rawScore)}`,
+        `Weight ${fmtPct(c.weight)} · raw score ${fmtScore(c.rawScore)}`
+      );
+      return `<li title="${titleTxt}">
         <span class="name">${humanize(c.key)}</span>
         <div class="track"><div class="fill" style="left:${v >= 0 ? 50 : 50 - w}%;width:${w}%;background:${col}"></div></div>
         <span class="val" style="color:${col}">${fmtScore(v)}</span></li>`;
-    }).join("") : `<li class="muted">Chưa có dữ liệu trụ cột.</li>`;
+    }).join("") : `<li class="muted">${t("Chưa có dữ liệu trụ cột.", "No pillar data available.")}</li>`;
     const li = (arr) => (arr || []).slice(0, 3).map((d) => `<li>${humanize(d.name)} <b>${fmtScore(d.contribution)}</b></li>`).join("") || "<li>—</li>";
     $("top-pos").innerHTML = li(b && b.topPositive);
     $("top-neg").innerHTML = li(b && b.topNegative);
@@ -247,13 +308,14 @@
       "Bearish": `${th.strongBearishMax} → ${th.bearishMax}`,
       "Strong Bearish": `≤ ${th.strongBearishMax}`,
     };
+    const activeBadge = t("Đang áp dụng", "Active");
     $("matrix").innerHTML = MATRIX_ORDER.map((name) => {
       const r = REGIMES[name];
       const on = name === current;
       return `<div class="mrow${on ? " active" : ""}" role="row" style="--row-c:${r.color}">
-        <div class="m-head"><span class="m-regime">${r.vi}${on ? '<span class="now">Đang áp dụng</span>' : ""}</span><span class="m-range">${ranges[name]}</span></div>
-        <div class="m-gamma">${r.gamma}</div>
-        <div class="m-action">${r.action}</div></div>`;
+        <div class="m-head"><span class="m-regime">${regimeLabel(r)}${on ? `<span class="now">${activeBadge}</span>` : ""}</span><span class="m-range">${ranges[name]}</span></div>
+        <div class="m-gamma">${t(r.gamma, r.gammaEn)}</div>
+        <div class="m-action">${t(r.action, r.actionEn)}</div></div>`;
     }).join("");
   }
 
@@ -264,25 +326,31 @@
     const tag = $("gamma-regime");
     const body = $("gamma-body");
     if (g.putWall == null || g.callWall == null) {
-      tag.textContent = "Chưa có dữ liệu"; tag.className = "tag";
-      body.innerHTML = `<div class="empty"><b>Chưa có snapshot options cho ${g.underlying || "tài sản này"}</b>
-        Các mốc sẽ hiển thị khi engine cập nhật dữ liệu quyền chọn trước phiên Âu/Mỹ.</div>
+      tag.textContent = t("Chưa có dữ liệu", "No data"); tag.className = "tag";
+      body.innerHTML = `<div class="empty"><b>${t(
+        `Chưa có snapshot options cho ${g.underlying || "tài sản này"}`,
+        `No options snapshot yet for ${g.underlying || "this asset"}`
+      )}</b>
+        ${t(
+          "Các mốc sẽ hiển thị khi engine cập nhật dữ liệu quyền chọn trước phiên Âu/Mỹ.",
+          "Levels appear once the engine refreshes options data ahead of the London/NY sessions."
+        )}</div>
         <ul class="glossary">
-          <li style="--c:var(--r-sbull)"><span><b>Put Wall</b>: mức có nhiều hợp đồng Put nhất, thường đóng vai trò hỗ trợ.</span></li>
-          <li style="--c:var(--gold)"><span><b>Gamma Flip</b>: ranh giới giữa vùng biến động êm (trên) và vùng biến động mạnh (dưới).</span></li>
-          <li style="--c:var(--r-sbear)"><span><b>Call Wall</b>: mức có nhiều hợp đồng Call nhất, thường đóng vai trò kháng cự.</span></li>
+          <li style="--c:var(--r-sbull)"><span><b>Put Wall</b>: ${t("mức có nhiều hợp đồng Put nhất, thường đóng vai trò hỗ trợ.", "strike with the largest Put open interest, often acting as support.")}</span></li>
+          <li style="--c:var(--gold)"><span><b>Gamma Flip</b>: ${t("ranh giới giữa vùng biến động êm (trên) và vùng biến động mạnh (dưới).", "boundary between lower volatility (above) and amplified volatility (below).")}</span></li>
+          <li style="--c:var(--r-sbear)"><span><b>Call Wall</b>: ${t("mức có nhiều hợp đồng Call nhất, thường đóng vai trò kháng cự.", "strike with the largest Call open interest, often acting as resistance.")}</span></li>
         </ul>`;
       return;
     }
     const stale = ageHours(g.asOf) > state.data.staleAfterHours.gamma;
-    if (g.gammaRegime === "positive") { tag.textContent = "Gamma dương: biến động thấp"; tag.className = "tag ok"; }
-    else if (g.gammaRegime === "negative") { tag.textContent = "Gamma âm: biến động mạnh"; tag.className = "tag bad"; }
+    if (g.gammaRegime === "positive") { tag.textContent = t("Gamma dương: biến động thấp", "Positive Gamma: lower volatility"); tag.className = "tag ok"; }
+    else if (g.gammaRegime === "negative") { tag.textContent = t("Gamma âm: biến động mạnh", "Negative Gamma: higher volatility"); tag.className = "tag bad"; }
     else { tag.textContent = "—"; tag.className = "tag"; }
 
     // Quy đổi tương ứng ra mức Giao ngay Spot (XAUUSD / SPX / NDX) cho trader
     const sa = g.spotAsset || null;
     const spotSym = (sa && sa.symbol) || (state.asset === "GOLD" ? "XAUUSD" : (state.asset === "SPX" ? "SPX" : "NDX"));
-    
+
     // Tỷ lệ quy đổi động từ DB hoặc hệ số chuẩn
     let ratio = sa && sa.ratio;
     if (!ratio && g.spot) {
@@ -310,8 +378,8 @@
       const sub = sv != null ? `<div class="lv-spot">≈ ${fmtNum(sv, 1)}</div>` : "";
       return `<div class="lv ${cls}" style="left:${x(v)}%">
         ${cls === "spot" ? '<div class="dot"></div>' : ""}
-        ${cls !== "spot" 
-          ? `<div class="lv-name">${name}</div><div class="lv-val">${fmtNum(v)}</div>${sub}<div class="lv-line"></div>` 
+        ${cls !== "spot"
+          ? `<div class="lv-name">${name}</div><div class="lv-val">${fmtNum(v)}</div>${sub}<div class="lv-line"></div>`
           : `<div class="lv-name">${name} ${fmtNum(v)}</div>${sub}`}
       </div>`;
     };
@@ -325,23 +393,28 @@
       </div>`;
     };
 
-    const noteSpot = spotPrice ? ` · Mức quy đổi <strong>${spotSym}</strong> là giá tham chiếu tương đương (1 ${g.underlying} ≈ ${fmtNum(ratio, 2)} ${spotSym}) giúp trader dễ dàng áp dụng mốc cản/hỗ trợ trên biểu đồ MT4/MT5.` : "";
+    const noteSpot = spotPrice
+      ? t(
+          ` · Mức quy đổi <strong>${spotSym}</strong> là giá tham chiếu tương đương (1 ${g.underlying} ≈ ${fmtNum(ratio, 2)} ${spotSym}) giúp trader dễ dàng áp dụng mốc cản/hỗ trợ trên biểu đồ MT4/MT5.`,
+          ` · Converted <strong>${spotSym}</strong> levels are spot equivalents (1 ${g.underlying} ≈ ${fmtNum(ratio, 2)} ${spotSym}) for direct reference on MT4/MT5 charts.`
+        )
+      : "";
 
     body.innerHTML = `
-      <div class="ladder" aria-label="Thang mốc Gamma">
+      <div class="ladder" aria-label="${t("Thang mốc Gamma", "Gamma levels ladder")}">
         <div class="rail"></div>
         ${lv("put", "Put Wall", g.putWall, spotPut)}
         ${lv("flip", "Gamma Flip", g.gammaFlip, spotFlip)}
         ${lv("call", "Call Wall", g.callWall, spotCall)}
-        ${lv("spot", "Giá", g.spot, spotPrice)}
+        ${lv("spot", t("Giá", "Spot"), g.spot, spotPrice)}
       </div>
       <div class="g-stats">
-        ${statCard("Put Wall (Hỗ trợ)", g.putWall, spotPut, "var(--r-sbull)")}
-        ${statCard("Call Wall (Kháng cự)", g.callWall, spotCall, "var(--r-sbear)")}
-        ${statCard("Gamma Flip (Đảo pha)", g.gammaFlip, spotFlip, "var(--gold)")}
-        ${statCard(`Giá ${g.underlying}`, g.spot, spotPrice, "var(--cyan)")}
+        ${statCard(t("Put Wall (Hỗ trợ)", "Put Wall (Support)"), g.putWall, spotPut, "var(--r-sbull)")}
+        ${statCard(t("Call Wall (Kháng cự)", "Call Wall (Resistance)"), g.callWall, spotCall, "var(--r-sbear)")}
+        ${statCard(t("Gamma Flip (Đảo pha)", "Gamma Flip (Pivot)"), g.gammaFlip, spotFlip, "var(--gold)")}
+        ${statCard(t(`Giá ${g.underlying}`, `${g.underlying} Price`), g.spot, spotPrice, "var(--cyan)")}
       </div>
-      <p class="muted small">Đơn vị gốc: giá ${g.underlying} (ETF)${noteSpot} Dữ liệu ngày ${fmtDate(g.asOf)}${g.source === "manual" ? " · nhập tay" : ""}${stale ? ' · <span style="color:var(--gold)">dữ liệu cũ</span>' : ""}.</p>`;
+      <p class="muted small">${t(`Đơn vị gốc: giá ${g.underlying} (ETF)`, `Base unit: ${g.underlying} (ETF) price`)}${noteSpot} ${t(`Dữ liệu ngày ${fmtDate(g.asOf)}`, `As of ${fmtDate(g.asOf)}`)}${g.source === "manual" ? t(" · nhập tay", " · manual") : ""}${stale ? t(' · <span style="color:var(--gold)">dữ liệu cũ</span>', ' · <span style="color:var(--gold)">stale data</span>') : ""}.</p>`;
   }
 
   function renderStatus() {
@@ -353,17 +426,17 @@
     el.classList.toggle("stale", stale);
     el.classList.remove("error");
     $("status-text").textContent = stale
-      ? `Dữ liệu cũ, ngày ${fmtDate(b && b.asOf)}`
-      : `Dữ liệu ngày ${fmtDate(b && b.asOf)}`;
+      ? t(`Dữ liệu cũ, ngày ${fmtDate(b && b.asOf)}`, `Stale data, ${fmtDate(b && b.asOf)}`)
+      : t(`Dữ liệu ngày ${fmtDate(b && b.asOf)}`, `Updated ${fmtDate(b && b.asOf)}`);
   }
 
   function renderFooter() {
     const d = state.data;
-    $("fw").textContent = d.frameworkVersion ?? "—";
-    $("generated").textContent = d.generatedAt ? d.generatedAt.replace("T", " ").slice(0, 16) : "—";
-    if (d.disclaimer && d.disclaimer[state.lang]) $("disclaimer").textContent = d.disclaimer[state.lang];
+    const fwEl = $("fw"), genEl = $("generated"), discEl = $("disclaimer");
+    if (fwEl) fwEl.textContent = d.frameworkVersion ?? "—";
+    if (genEl) genEl.textContent = d.generatedAt ? d.generatedAt.replace("T", " ").slice(0, 16) : "—";
+    if (discEl && d.disclaimer && d.disclaimer[getLang()]) discEl.textContent = d.disclaimer[getLang()];
   }
-
 
   // Bằng chứng mô phỏng cho ô "Hôm nay nên làm gì" (data/setup-stats.json, không bắt buộc)
   function renderEvidence() {
@@ -383,13 +456,19 @@
     if (Math.abs(sc) >= th) {
       const w = pool("with"), ag = pool("against"), side = sc < 0 ? "SELL" : "BUY", opp = sc < 0 ? "BUY" : "SELL";
       if (!w || !ag) { el.hidden = true; return; }
-      txt = `Mô phỏng BabyBump ${from}–${to} (M1 + M5): vào <b>${side}</b> cùng chiều Bias trung bình <b>${fr(w)}</b>/lệnh (n=${w.n}), vào ${opp} ngược Bias <b>${fr(ag)}</b>/lệnh (n=${ag.n}).`;
+      txt = t(
+        `Mô phỏng BabyBump ${from}–${to} (M1 + M5): vào <b>${side}</b> cùng chiều Bias trung bình <b>${fr(w)}</b>/lệnh (n=${w.n}), vào ${opp} ngược Bias <b>${fr(ag)}</b>/lệnh (n=${ag.n}).`,
+        `BabyBump simulation ${from}–${to} (M1 + M5): <b>${side}</b> with Bias averaged <b>${fr(w)}</b>/trade (n=${w.n}), vs ${opp} against Bias <b>${fr(ag)}</b>/trade (n=${ag.n}).`
+      );
     } else {
       const nt = pool("neutral");
       if (!nt) { el.hidden = true; return; }
-      txt = `Mô phỏng BabyBump ${from}–${to} (M1 + M5) khi Bias Ngày trung tính: trung bình <b>${fr(nt)}</b>/lệnh (n=${nt.n}).`;
+      txt = t(
+        `Mô phỏng BabyBump ${from}–${to} (M1 + M5) khi Bias Ngày trung tính: trung bình <b>${fr(nt)}</b>/lệnh (n=${nt.n}).`,
+        `BabyBump simulation ${from}–${to} (M1 + M5) during Neutral Daily Bias: averaged <b>${fr(nt)}</b>/trade (n=${nt.n}).`
+      );
     }
-    el.innerHTML = `${txt} <a href="thong-ke.html#setup">Xem chi tiết →</a>`;
+    el.innerHTML = `${txt} <a href="thong-ke.html#setup">${t("Xem chi tiết →", "See details →")}</a>`;
     el.hidden = false;
   }
 
@@ -401,41 +480,41 @@
   // ── Deck player (click-to-load facade, zero layout shift) ─────────────────
   async function loadDeck() {
     const frame = $("deck-frame");
-    const url = CONFIG.decks[state.lang];
+    const url = CONFIG.decks[getLang()] || CONFIG.decks.vi;
     try {
       const res = await fetch(url, { method: "HEAD", cache: "no-cache" });
       if (!res.ok) throw new Error(res.status);
     } catch (_) {
       frame.innerHTML = `<div class="empty" style="position:absolute;inset:16px;display:flex;flex-direction:column;justify-content:center">
-        <b>Slide chưa được triển khai</b>Copy thư mục deck vào <code>${url.replace("/index.html", "/")}</code></div>`;
+        <b>${t("Slide chưa được triển khai", "Explainer deck not deployed")}</b>${t("Copy thư mục deck vào", "Copy the deck folder into")} <code>${url.replace("/index.html", "/")}</code></div>`;
       return;
     }
     frame.innerHTML = "";
     const f = document.createElement("iframe");
     f.src = url;
-    f.title = "AURORA Explainer — cách đọc Market Bias";
+    f.title = t("AURORA Explainer — cách đọc Market Bias", "AURORA Explainer — how to read Market Bias");
     f.allow = "autoplay; fullscreen";
     f.loading = "lazy";
     frame.appendChild(f);
   }
   function resetDeck() {
     $("deck-frame").innerHTML = `<button class="deck-facade" id="deck-facade" type="button">
-      <span class="play" aria-hidden="true"></span><span>${state.lang === "vi" ? "Xem slide giải thích" : "Watch the explainer"}</span>
-      <span class="facade-sub">${state.lang === "vi" ? "6 slide · có âm thanh" : "6 slides · with audio"}</span></button>`;
+      <span class="play" aria-hidden="true"></span><span>${t("Xem slide giải thích · 6 slide", "Watch explainer · 6 slides")}</span>
+      <span class="facade-sub">${t("bấm để xem tương tác · có nhạc nền Write You", "click to interact · with Write You soundtrack")}</span></button>`;
     $("deck-facade").addEventListener("click", loadDeck);
   }
 
   // ── "How to read" list — numbers come from engine thresholds ─────────────
   function renderHowTo() {
     const el = $("howto");
-    if (!el) return;
+    if (!el || !state.data) return;
     const th = state.data.regimeThresholds;
-    const isEn = state.lang === "en";
-    
+    const isEn = getLang() === "en";
+
     const descEl = $("deck-desc");
     if (descEl) {
       descEl.textContent = isEn
-        ? "6-slide framework standardizing quantitative intuition: how to read Bias score, Gamma bounds, and execute with AURORA."
+        ? "6-step framework to standardize quantitative reading: combining Bias scores, Gamma boundaries, and live execution with AURORA."
         : "Khung slide 6 bước chuẩn hóa tư duy định lượng: cách đọc điểm Bias kết hợp biên Gamma và kích hoạt lệnh thực chiến với AURORA.";
     }
     const tipEl = $("deck-tip-text");
@@ -465,11 +544,21 @@
   }
 
   // ── Theme (dark / light), saved per viewer ────────────────────────────────
-  function setTheme(t, save) {
-    document.documentElement.setAttribute("data-theme", t);
-    if (save) { try { localStorage.setItem("kz-theme", t); } catch (_) {} }
+  function setTheme(theme, save) {
+    document.documentElement.setAttribute("data-theme", theme);
+    if (save) {
+      try { localStorage.setItem("kz-theme", theme); } catch (_) {}
+      try {
+        const domainAttr = /\.?kenvinzone\.com$/i.test(location.hostname) ? "; domain=.kenvinzone.com" : "";
+        document.cookie = `kz-theme=${theme}; path=/${domainAttr}; max-age=31536000; SameSite=Lax`;
+      } catch (_) {}
+    }
     const btn = $("theme-toggle");
-    if (btn) btn.setAttribute("aria-label", t === "dark" ? "Chuyển sang giao diện sáng" : "Chuyển sang giao diện tối");
+    if (btn) {
+      btn.setAttribute("aria-label", theme === "dark"
+        ? t("Chuyển sang giao diện sáng", "Switch to light theme")
+        : t("Chuyển sang giao diện tối", "Switch to dark theme"));
+    }
   }
   function wireTheme() {
     const btn = $("theme-toggle");
@@ -504,12 +593,22 @@
       btn.addEventListener("click", () => { state.tf = btn.dataset.tf; syncHash(); renderAll(); }));
     document.querySelectorAll(".zone-deck .seg button").forEach((btn) =>
       btn.addEventListener("click", () => {
-        state.lang = btn.dataset.lang;
-        document.querySelectorAll(".zone-deck .seg button").forEach((x) =>
-          x.setAttribute("aria-selected", String(x === btn)));
-        resetDeck();
-        renderHowTo();
+        if (window.kzBiasI18n) {
+          window.kzBiasI18n.setLang(btn.dataset.lang, true);
+        } else {
+          state.lang = btn.dataset.lang;
+          document.querySelectorAll(".zone-deck .seg button").forEach((x) =>
+            x.setAttribute("aria-selected", String(x === btn)));
+          resetDeck();
+          renderHowTo();
+        }
       }));
+    document.addEventListener("kz:lang", (e) => {
+      state.lang = e.detail || getLang();
+      resetDeck();
+      if (state.data) renderAll();
+      setTheme(document.documentElement.getAttribute("data-theme") || "dark", false);
+    });
     $("deck-facade").addEventListener("click", loadDeck);
     const ctaT = $("cta-telegram"), ctaW = $("cta-waitlist");
     ctaT.href = CONFIG.links.telegram; ctaW.href = CONFIG.links.waitlist;
@@ -535,7 +634,7 @@
     } catch (err) {
       console.error("[bias] load failed", err);
       $("status").classList.add("error");
-      $("status-text").textContent = "Không tải được dữ liệu";
+      $("status-text").textContent = t("Không tải được dữ liệu", "Failed to load data");
     }
   }
 
