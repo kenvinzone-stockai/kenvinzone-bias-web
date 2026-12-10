@@ -13,9 +13,9 @@
     meta_stats_desc: "Historical Market Bias scores for Gold and Nasdaq 100 since Oct 26, 2026, simulated AURORA setup performance with/against Bias, regimes, macro pillars, and Gamma levels.",
 
     // Shared header / ecosystem dock / footer
-    nav_home: "🏠 Home",
-    nav_4h: "📊 4H strategy",
-    nav_stats: "📈 Statistics",
+    nav_home: "Home",
+    nav_4h: "4H strategy",
+    nav_stats: "Statistics",
     status_loading: "Loading data…",
     aria_theme: "Toggle light/dark theme",
     aria_eco: "KenvinZone Ecosystem",
