@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-14T17:43:52+07:00",
+  "generatedAt": "2026-12-14T20:49:58+07:00",
   "frameworkVersion": 1,
   "scale": {
     "min": -100,
@@ -258,9 +258,9 @@
         "asOf": "2026-12-11",
         "spot": 340.79,
         "putWall": 340.0,
-        "callWall": 362.0,
-        "gammaFlip": 340.36,
-        "netGex": 3360219.0,
+        "callWall": 350.0,
+        "gammaFlip": 334.0,
+        "netGex": 26403151.0,
         "gammaRegime": "positive",
         "spotAsset": {
           "symbol": "XAUUSD",
@@ -268,13 +268,13 @@
           "ratio": 11.0399,
           "unit": "USD/oz",
           "putWall": 3753.6,
-          "callWall": 3996.5,
-          "gammaFlip": 3757.6
+          "callWall": 3864.0,
+          "gammaFlip": 3687.3
         },
         "expiration": "2026-12-14",
-        "maxPain": 341.0,
-        "expectedMove": 4.79,
-        "putCallOiRatio": 0.415
+        "maxPain": 340.0,
+        "expectedMove": 3.1,
+        "putCallOiRatio": 0.459
       }
     },
     "SPX": {
@@ -500,24 +500,24 @@
         "source": "mbp_engine",
         "asOf": "2026-12-11",
         "spot": 705.29,
-        "putWall": 680.0,
-        "callWall": 723.0,
-        "gammaFlip": 705.09,
-        "netGex": 60125870.0,
-        "gammaRegime": "positive",
+        "putWall": 685.0,
+        "callWall": 720.0,
+        "gammaFlip": 705.73,
+        "netGex": -53301803.0,
+        "gammaRegime": "negative",
         "spotAsset": {
           "symbol": "SPX",
           "spot": 7066.17,
           "ratio": 10.0188,
           "unit": "pts",
-          "putWall": 6812.8,
-          "callWall": 7243.6,
-          "gammaFlip": 7064.2
+          "putWall": 6862.9,
+          "callWall": 7213.5,
+          "gammaFlip": 7070.6
         },
         "expiration": "2026-12-14",
-        "maxPain": 711.0,
-        "expectedMove": 8.55,
-        "putCallOiRatio": 0.67
+        "maxPain": 709.0,
+        "expectedMove": 5.99,
+        "putCallOiRatio": 0.82
       }
     },
     "NASDAQ": {
@@ -744,23 +744,23 @@
         "asOf": "2026-12-11",
         "spot": 640.57,
         "putWall": 600.0,
-        "callWall": 660.0,
-        "gammaFlip": 640.0,
-        "netGex": 36093926.0,
-        "gammaRegime": "positive",
+        "callWall": 650.0,
+        "gammaFlip": 645.75,
+        "netGex": -174808291.0,
+        "gammaRegime": "negative",
         "spotAsset": {
           "symbol": "NDX",
           "spot": 26312.85,
           "ratio": 41.0772,
           "unit": "pts",
           "putWall": 24646.3,
-          "callWall": 27111.0,
-          "gammaFlip": 26289.4
+          "callWall": 26700.2,
+          "gammaFlip": 26525.6
         },
         "expiration": "2026-12-14",
-        "maxPain": 646.0,
-        "expectedMove": 10.22,
-        "putCallOiRatio": 1.651
+        "maxPain": 645.0,
+        "expectedMove": 7.11,
+        "putCallOiRatio": 1.818
       }
     }
   }
