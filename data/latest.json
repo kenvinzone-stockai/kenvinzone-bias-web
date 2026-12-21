@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-21T12:14:56+07:00",
+  "generatedAt": "2026-12-21T13:09:52+07:00",
   "frameworkVersion": 1,
   "scale": {
     "min": -100,
@@ -259,9 +259,9 @@
         "spot": 333.99,
         "putWall": 322.0,
         "callWall": 363.0,
-        "gammaFlip": 331.32,
-        "netGex": 4319523.0,
-        "gammaRegime": "positive",
+        "gammaFlip": 334.08,
+        "netGex": -709413.0,
+        "gammaRegime": "negative",
         "spotAsset": {
           "symbol": "XAUUSD",
           "spot": 3691.4,
@@ -269,11 +269,11 @@
           "unit": "USD/oz",
           "putWall": 3558.9,
           "callWall": 4012.0,
-          "gammaFlip": 3661.9
+          "gammaFlip": 3692.4
         },
         "expiration": "2026-12-21",
         "maxPain": 335.0,
-        "expectedMove": 3.92,
+        "expectedMove": 3.97,
         "putCallOiRatio": 0.452
       }
     },
@@ -502,8 +502,8 @@
         "spot": 727.39,
         "putWall": 670.0,
         "callWall": 720.0,
-        "gammaFlip": 710.76,
-        "netGex": 729293089.0,
+        "gammaFlip": 726.77,
+        "netGex": 46734141.0,
         "gammaRegime": "positive",
         "spotAsset": {
           "symbol": "SPX",
@@ -512,7 +512,7 @@
           "unit": "pts",
           "putWall": 6725.3,
           "callWall": 7227.2,
-          "gammaFlip": 7134.4
+          "gammaFlip": 7295.1
         },
         "expiration": "2026-12-21",
         "maxPain": 710.0,
@@ -745,8 +745,8 @@
         "spot": 677.9,
         "putWall": 600.0,
         "callWall": 650.0,
-        "gammaFlip": 656.6,
-        "netGex": 353241510.0,
+        "gammaFlip": 677.2,
+        "netGex": 21628939.0,
         "gammaRegime": "positive",
         "spotAsset": {
           "symbol": "NDX",
@@ -755,11 +755,11 @@
           "unit": "pts",
           "putWall": 24629.1,
           "callWall": 26681.5,
-          "gammaFlip": 26952.4
+          "gammaFlip": 27798.0
         },
         "expiration": "2026-12-21",
         "maxPain": 650.0,
-        "expectedMove": 6.12,
+        "expectedMove": 6.09,
         "putCallOiRatio": 2.228
       }
     }
