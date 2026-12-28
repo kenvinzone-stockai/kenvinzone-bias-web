@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-28T09:51:25+07:00",
+  "generatedAt": "2026-12-28T12:57:19+07:00",
   "frameworkVersion": 1,
   "scale": {
     "min": -100,
@@ -259,8 +259,8 @@
         "spot": 332.44,
         "putWall": 312.0,
         "callWall": 340.0,
-        "gammaFlip": 327.8,
-        "netGex": 17596343.0,
+        "gammaFlip": 332.03,
+        "netGex": 17573525.0,
         "gammaRegime": "positive",
         "spotAsset": {
           "symbol": "XAUUSD",
@@ -269,11 +269,11 @@
           "unit": "USD/oz",
           "putWall": 3422.5,
           "callWall": 3729.6,
-          "gammaFlip": 3595.8
+          "gammaFlip": 3642.2
         },
         "expiration": "2026-12-28",
         "maxPain": 330.0,
-        "expectedMove": 3.62,
+        "expectedMove": 3.61,
         "putCallOiRatio": 0.809
       }
     },
@@ -502,8 +502,8 @@
         "spot": 740.23,
         "putWall": 725.0,
         "callWall": 736.0,
-        "gammaFlip": 730.22,
-        "netGex": 855189063.0,
+        "gammaFlip": 739.98,
+        "netGex": 35231585.0,
         "gammaRegime": "positive",
         "spotAsset": {
           "symbol": "SPX",
@@ -512,11 +512,11 @@
           "unit": "pts",
           "putWall": 7278.0,
           "callWall": 7388.5,
-          "gammaFlip": 7330.4
+          "gammaFlip": 7428.4
         },
         "expiration": "2026-12-28",
         "maxPain": 725.0,
-        "expectedMove": 3.5,
+        "expectedMove": 3.49,
         "putCallOiRatio": 0.717
       }
     },
@@ -745,8 +745,8 @@
         "spot": 680.84,
         "putWall": 670.0,
         "callWall": 690.0,
-        "gammaFlip": 673.57,
-        "netGex": 239414172.0,
+        "gammaFlip": 680.3,
+        "netGex": 74585600.0,
         "gammaRegime": "positive",
         "spotAsset": {
           "symbol": "NDX",
@@ -755,11 +755,11 @@
           "unit": "pts",
           "putWall": 27557.7,
           "callWall": 28380.3,
-          "gammaFlip": 27704.5
+          "gammaFlip": 27981.3
         },
         "expiration": "2026-12-28",
         "maxPain": 669.0,
-        "expectedMove": 4.67,
+        "expectedMove": 4.69,
         "putCallOiRatio": 1.64
       }
     }
