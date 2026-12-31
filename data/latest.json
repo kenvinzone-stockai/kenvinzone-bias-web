@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-31T10:42:05+07:00",
+  "generatedAt": "2026-12-31T12:59:35+07:00",
   "frameworkVersion": 1,
   "scale": {
     "min": -100,
@@ -259,8 +259,8 @@
         "spot": 322.23,
         "putWall": 325.0,
         "callWall": 370.0,
-        "gammaFlip": 328.63,
-        "netGex": -136246897.0,
+        "gammaFlip": 322.29,
+        "netGex": -477276.0,
         "gammaRegime": "negative",
         "spotAsset": {
           "symbol": "XAUUSD",
@@ -269,11 +269,11 @@
           "unit": "USD/oz",
           "putWall": 3564.9,
           "callWall": 4058.5,
-          "gammaFlip": 3604.7
+          "gammaFlip": 3535.2
         },
         "expiration": "2026-12-31",
         "maxPain": 332.0,
-        "expectedMove": 3.46,
+        "expectedMove": 3.5,
         "putCallOiRatio": 0.249
       }
     },
@@ -502,9 +502,9 @@
         "spot": 729.61,
         "putWall": 650.0,
         "callWall": 775.0,
-        "gammaFlip": 730.73,
-        "netGex": -815693626.0,
-        "gammaRegime": "negative",
+        "gammaFlip": 729.57,
+        "netGex": 44607676.0,
+        "gammaRegime": "positive",
         "spotAsset": {
           "symbol": "SPX",
           "spot": 7331.44,
@@ -512,7 +512,7 @@
           "unit": "pts",
           "putWall": 6531.5,
           "callWall": 7787.5,
-          "gammaFlip": 7342.7
+          "gammaFlip": 7331.0
         },
         "expiration": "2026-12-31",
         "maxPain": 730.0,
@@ -745,9 +745,9 @@
         "spot": 669.63,
         "putWall": 630.0,
         "callWall": 715.0,
-        "gammaFlip": 671.68,
-        "netGex": -359480371.0,
-        "gammaRegime": "negative",
+        "gammaFlip": 669.63,
+        "netGex": 1072749.0,
+        "gammaRegime": "positive",
         "spotAsset": {
           "symbol": "NDX",
           "spot": 27555.18,
@@ -755,7 +755,7 @@
           "unit": "pts",
           "putWall": 25924.4,
           "callWall": 29422.2,
-          "gammaFlip": 27639.5
+          "gammaFlip": 27555.2
         },
         "expiration": "2026-12-31",
         "maxPain": 667.0,
