@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-31T14:10:33+07:00",
+  "generatedAt": "2027-01-01T07:06:00+07:00",
   "frameworkVersion": 1,
   "scale": {
     "min": -100,
@@ -25,12 +25,12 @@
     "GOLD": {
       "label": "Gold (XAUUSD)",
       "weekly": {
-        "asOf": "2026-12-28",
-        "computedAt": "2026-12-28 00:05:55.777689",
-        "score": -12.9,
+        "asOf": "2027-01-01",
+        "computedAt": "2027-01-01 00:05:56.799225",
+        "score": -13.4,
         "regime": "Bearish",
-        "prevScore": -13.2,
-        "scoreChange": 0.3,
+        "prevScore": -12.9,
+        "scoreChange": -0.5,
         "prevRegime": "Bearish",
         "dataCoverage": 0.952,
         "frameworkVersion": 1,
@@ -38,50 +38,50 @@
           {
             "key": "usd",
             "weight": 0.1778,
-            "rawScore": -63.0,
-            "contribution": -11.21
-          },
-          {
-            "key": "liquidity",
-            "weight": 0.0889,
-            "rawScore": 34.5,
-            "contribution": 3.07
+            "rawScore": -64.9,
+            "contribution": -11.54
           },
           {
             "key": "flows",
             "weight": 0.1333,
-            "rawScore": -20.1,
-            "contribution": -2.68
+            "rawScore": -28.8,
+            "contribution": -3.84
           },
           {
-            "key": "breadth",
-            "weight": 0.0222,
-            "rawScore": -60.9,
-            "contribution": -1.35
-          },
-          {
-            "key": "gold_specific",
-            "weight": 0.1333,
-            "rawScore": -6.7,
-            "contribution": -0.9
+            "key": "liquidity",
+            "weight": 0.0889,
+            "rawScore": 27.5,
+            "contribution": 2.44
           },
           {
             "key": "rates",
             "weight": 0.1778,
-            "rawScore": -3.6,
-            "contribution": -0.64
+            "rawScore": 6.9,
+            "contribution": 1.24
           },
           {
-            "key": "risk",
-            "weight": 0.0667,
-            "rawScore": 9.4,
-            "contribution": 0.62
+            "key": "gold_specific",
+            "weight": 0.1333,
+            "rawScore": -8.0,
+            "contribution": -1.07
           },
           {
             "key": "options",
             "weight": 0.0667,
-            "rawScore": 1.6,
-            "contribution": 0.11
+            "rawScore": -16.0,
+            "contribution": -1.06
+          },
+          {
+            "key": "risk",
+            "weight": 0.0667,
+            "rawScore": 7.4,
+            "contribution": 0.5
+          },
+          {
+            "key": "breadth",
+            "weight": 0.0222,
+            "rawScore": -7.1,
+            "contribution": -0.16
           },
           {
             "key": "positioning",
@@ -97,51 +97,51 @@
           },
           {
             "name": "gold_silver_ratio",
-            "contribution": 1.42
-          },
-          {
-            "name": "net_liquidity_zscore",
-            "contribution": 1.19
+            "contribution": 1.4
           },
           {
             "name": "cot_gold_noncommercial",
             "contribution": 0.97
           },
           {
-            "name": "hy_oas",
-            "contribution": 0.55
+            "name": "us_10y_real_yield",
+            "contribution": 0.67
+          },
+          {
+            "name": "us_5y_real_yield",
+            "contribution": 0.57
           }
         ],
         "topNegative": [
           {
             "name": "usd_directional_pressure",
-            "contribution": -11.21
+            "contribution": -11.54
           },
           {
             "name": "gld_momentum",
-            "contribution": -1.45
+            "contribution": -1.58
           },
           {
             "name": "gold_spx_divergence",
-            "contribution": -1.44
-          },
-          {
-            "name": "mcclellan_oscillator_inverse",
             "contribution": -1.35
           },
           {
             "name": "gold_futures_momentum",
-            "contribution": -1.17
+            "contribution": -1.28
+          },
+          {
+            "name": "gld_gex",
+            "contribution": -1.06
           }
         ]
       },
       "daily": {
-        "asOf": "2026-12-31",
-        "computedAt": "2026-12-31 00:07:29.978488",
+        "asOf": "2027-01-01",
+        "computedAt": "2027-01-01 00:05:56.220958",
         "score": -18.2,
         "regime": "Strong Bearish",
-        "prevScore": -15.9,
-        "scoreChange": -2.4,
+        "prevScore": -18.2,
+        "scoreChange": 0.0,
         "prevRegime": "Strong Bearish",
         "dataCoverage": 0.905,
         "frameworkVersion": 1,
@@ -248,44 +248,44 @@
       },
       "divergence": {
         "status": "ALIGNED",
-        "weeklyScore": -12.9,
+        "weeklyScore": -13.4,
         "dailyScore": -18.2,
         "rule": "DIVERGENCE when weekly and daily scores have opposite signs"
       },
       "gamma": {
         "underlying": "GLD",
         "source": "mbp_engine",
-        "asOf": "2026-12-30",
-        "spot": 322.23,
-        "putWall": 325.0,
-        "callWall": 370.0,
-        "gammaFlip": 322.29,
-        "netGex": -477276.0,
-        "gammaRegime": "negative",
+        "asOf": "2026-12-31",
+        "spot": 326.88,
+        "putWall": 323.0,
+        "callWall": 334.0,
+        "gammaFlip": 325.66,
+        "netGex": 6167392.0,
+        "gammaRegime": "positive",
         "spotAsset": {
           "symbol": "XAUUSD",
           "spot": 3534.5,
-          "ratio": 10.9689,
+          "ratio": 10.8128,
           "unit": "USD/oz",
-          "putWall": 3564.9,
-          "callWall": 4058.5,
-          "gammaFlip": 3535.2
+          "putWall": 3492.5,
+          "callWall": 3611.5,
+          "gammaFlip": 3521.3
         },
-        "expiration": "2026-12-31",
-        "maxPain": 332.0,
-        "expectedMove": 3.5,
-        "putCallOiRatio": 0.249
+        "expiration": "2027-01-04",
+        "maxPain": 329.0,
+        "expectedMove": 4.44,
+        "putCallOiRatio": 0.642
       }
     },
     "SPX": {
       "label": "S&P 500",
       "weekly": {
-        "asOf": "2026-12-28",
-        "computedAt": "2026-12-28 00:05:55.771127",
-        "score": 2.4,
+        "asOf": "2027-01-01",
+        "computedAt": "2027-01-01 00:05:56.795474",
+        "score": -4.8,
         "regime": "Neutral",
-        "prevScore": -3.3,
-        "scoreChange": 5.8,
+        "prevScore": 2.4,
+        "scoreChange": -7.2,
         "prevRegime": "Neutral",
         "dataCoverage": 0.926,
         "frameworkVersion": 1,
@@ -293,44 +293,44 @@
           {
             "key": "usd",
             "weight": 0.125,
-            "rawScore": -43.3,
-            "contribution": -5.42
-          },
-          {
-            "key": "breadth",
-            "weight": 0.125,
-            "rawScore": 28.8,
-            "contribution": 3.6
+            "rawScore": -44.6,
+            "contribution": -5.58
           },
           {
             "key": "liquidity",
             "weight": 0.125,
-            "rawScore": 17.5,
-            "contribution": 2.19
+            "rawScore": 16.5,
+            "contribution": 2.06
           },
           {
             "key": "options",
             "weight": 0.125,
-            "rawScore": 13.1,
-            "contribution": 1.63
+            "rawScore": -9.9,
+            "contribution": -1.24
           },
           {
-            "key": "flows",
+            "key": "breadth",
             "weight": 0.125,
-            "rawScore": 11.3,
-            "contribution": 1.41
-          },
-          {
-            "key": "rates",
-            "weight": 0.125,
-            "rawScore": -4.7,
-            "contribution": -0.59
+            "rawScore": 6.1,
+            "contribution": 0.76
           },
           {
             "key": "risk",
             "weight": 0.125,
-            "rawScore": -2.3,
-            "contribution": -0.29
+            "rawScore": -5.7,
+            "contribution": -0.71
+          },
+          {
+            "key": "rates",
+            "weight": 0.125,
+            "rawScore": -2.6,
+            "contribution": -0.32
+          },
+          {
+            "key": "flows",
+            "weight": 0.125,
+            "rawScore": 2.6,
+            "contribution": 0.32
           },
           {
             "key": "positioning",
@@ -341,57 +341,57 @@
         ],
         "topPositive": [
           {
-            "name": "mcclellan_oscillator",
-            "contribution": 2.54
-          },
-          {
             "name": "cot_spx_leveraged",
             "contribution": 1.28
           },
           {
-            "name": "spy_gex",
-            "contribution": 1.0
+            "name": "fed_balance_sheet",
+            "contribution": 0.75
           },
           {
-            "name": "net_liquidity_zscore",
-            "contribution": 0.83
+            "name": "tlt_relative_momentum",
+            "contribution": 0.72
           },
           {
-            "name": "vix_term_structure",
-            "contribution": 0.79
+            "name": "net_liquidity_momentum_4w",
+            "contribution": 0.63
+          },
+          {
+            "name": "usdjpy_carry",
+            "contribution": 0.58
           }
         ],
         "topNegative": [
           {
             "name": "usd_directional_pressure",
-            "contribution": -5.42
+            "contribution": -5.58
           },
           {
             "name": "cot_spx_asset_mgr",
             "contribution": -1.39
           },
           {
+            "name": "spy_gex",
+            "contribution": -1.11
+          },
+          {
             "name": "ig_oas",
-            "contribution": -1.13
+            "contribution": -1.07
           },
           {
             "name": "hy_oas",
-            "contribution": -1.03
-          },
-          {
-            "name": "sofr_ffr_spread",
-            "contribution": -0.47
+            "contribution": -0.92
           }
         ]
       },
       "daily": {
-        "asOf": "2026-12-31",
-        "computedAt": "2026-12-31 00:07:29.974273",
+        "asOf": "2027-01-01",
+        "computedAt": "2027-01-01 00:05:56.215448",
         "score": -8.0,
         "regime": "Bearish",
-        "prevScore": -0.2,
-        "scoreChange": -7.9,
-        "prevRegime": "Neutral",
+        "prevScore": -8.0,
+        "scoreChange": 0.0,
+        "prevRegime": "Bearish",
         "dataCoverage": 0.889,
         "frameworkVersion": 1,
         "categories": [
@@ -490,45 +490,45 @@
         ]
       },
       "divergence": {
-        "status": "DIVERGENCE",
-        "weeklyScore": 2.4,
+        "status": "ALIGNED",
+        "weeklyScore": -4.8,
         "dailyScore": -8.0,
         "rule": "DIVERGENCE when weekly and daily scores have opposite signs"
       },
       "gamma": {
         "underlying": "SPY",
         "source": "mbp_engine",
-        "asOf": "2026-12-30",
-        "spot": 729.61,
-        "putWall": 650.0,
-        "callWall": 775.0,
-        "gammaFlip": 729.57,
-        "netGex": 44607676.0,
-        "gammaRegime": "positive",
+        "asOf": "2026-12-31",
+        "spot": 723.41,
+        "putWall": 725.0,
+        "callWall": 759.0,
+        "gammaFlip": 728.86,
+        "netGex": -686644860.0,
+        "gammaRegime": "negative",
         "spotAsset": {
           "symbol": "SPX",
           "spot": 7331.44,
-          "ratio": 10.0484,
+          "ratio": 10.1346,
           "unit": "pts",
-          "putWall": 6531.5,
-          "callWall": 7787.5,
-          "gammaFlip": 7331.0
+          "putWall": 7347.6,
+          "callWall": 7692.1,
+          "gammaFlip": 7386.7
         },
-        "expiration": "2026-12-31",
-        "maxPain": 730.0,
-        "expectedMove": 4.84,
-        "putCallOiRatio": 1.125
+        "expiration": "2027-01-04",
+        "maxPain": 734.0,
+        "expectedMove": 5.73,
+        "putCallOiRatio": 0.566
       }
     },
     "NASDAQ": {
       "label": "Nasdaq 100",
       "weekly": {
-        "asOf": "2026-12-28",
-        "computedAt": "2026-12-28 00:05:55.773938",
-        "score": -0.3,
-        "regime": "Neutral",
-        "prevScore": -2.3,
-        "scoreChange": 2.0,
+        "asOf": "2027-01-01",
+        "computedAt": "2027-01-01 00:05:56.797461",
+        "score": -7.0,
+        "regime": "Bearish",
+        "prevScore": -0.3,
+        "scoreChange": -6.7,
         "prevRegime": "Neutral",
         "dataCoverage": 0.909,
         "frameworkVersion": 1,
@@ -536,14 +536,8 @@
           {
             "key": "usd",
             "weight": 0.1212,
-            "rawScore": -49.3,
-            "contribution": -5.97
-          },
-          {
-            "key": "breadth",
-            "weight": 0.0909,
-            "rawScore": 38.4,
-            "contribution": 3.5
+            "rawScore": -50.7,
+            "contribution": -6.15
           },
           {
             "key": "positioning",
@@ -554,86 +548,92 @@
           {
             "key": "liquidity",
             "weight": 0.1212,
-            "rawScore": 16.3,
-            "contribution": 1.98
+            "rawScore": 13.9,
+            "contribution": 1.69
           },
           {
             "key": "options",
             "weight": 0.1212,
-            "rawScore": 13.5,
-            "contribution": 1.64
-          },
-          {
-            "key": "flows",
-            "weight": 0.1212,
-            "rawScore": 8.3,
-            "contribution": 1.01
-          },
-          {
-            "key": "risk",
-            "weight": 0.1212,
-            "rawScore": 4.6,
-            "contribution": 0.55
+            "rawScore": -11.6,
+            "contribution": -1.4
           },
           {
             "key": "rates",
             "weight": 0.1818,
-            "rawScore": -2.2,
-            "contribution": -0.4
+            "rawScore": 4.9,
+            "contribution": 0.89
+          },
+          {
+            "key": "breadth",
+            "weight": 0.0909,
+            "rawScore": 7.4,
+            "contribution": 0.67
+          },
+          {
+            "key": "flows",
+            "weight": 0.1212,
+            "rawScore": -2.8,
+            "contribution": -0.34
+          },
+          {
+            "key": "risk",
+            "weight": 0.1212,
+            "rawScore": 2.0,
+            "contribution": 0.24
           }
         ],
         "topPositive": [
           {
-            "name": "mcclellan_oscillator",
-            "contribution": 2.77
+            "name": "usdjpy_carry",
+            "contribution": 0.93
           },
           {
-            "name": "qqq_gex",
-            "contribution": 1.64
+            "name": "net_liquidity_momentum_4w",
+            "contribution": 0.82
           },
           {
             "name": "net_liquidity_zscore",
-            "contribution": 1.08
+            "contribution": 0.51
           },
           {
             "name": "vxn",
-            "contribution": 0.91
+            "contribution": 0.43
           },
           {
-            "name": "usdjpy_carry",
-            "contribution": 0.85
+            "name": "us_10y_real_yield",
+            "contribution": 0.4
           }
         ],
         "topNegative": [
           {
             "name": "usd_directional_pressure",
-            "contribution": -5.97
+            "contribution": -6.15
           },
           {
             "name": "cot_nasdaq_leveraged",
             "contribution": -2.48
           },
           {
+            "name": "qqq_gex",
+            "contribution": -1.4
+          },
+          {
             "name": "hy_oas",
-            "contribution": -1.25
+            "contribution": -1.11
           },
           {
-            "name": "us_10y_nominal_yield",
-            "contribution": -0.26
-          },
-          {
-            "name": "us_10y_real_yield",
-            "contribution": -0.21
+            "name": "qqq_signed_turnover_proxy",
+            "contribution": -0.49
           }
         ]
       },
       "daily": {
-        "asOf": "2026-12-31",
-        "computedAt": "2026-12-31 00:07:29.976763",
+        "asOf": "2027-01-01",
+        "computedAt": "2027-01-01 00:05:56.219205",
         "score": -6.8,
         "regime": "Neutral",
-        "prevScore": 1.3,
-        "scoreChange": -8.1,
+        "prevScore": -6.8,
+        "scoreChange": 0.0,
         "prevRegime": "Neutral",
         "dataCoverage": 0.864,
         "frameworkVersion": 1,
@@ -734,33 +734,33 @@
       },
       "divergence": {
         "status": "ALIGNED",
-        "weeklyScore": -0.3,
+        "weeklyScore": -7.0,
         "dailyScore": -6.8,
         "rule": "DIVERGENCE when weekly and daily scores have opposite signs"
       },
       "gamma": {
         "underlying": "QQQ",
         "source": "mbp_engine",
-        "asOf": "2026-12-30",
-        "spot": 669.63,
-        "putWall": 630.0,
-        "callWall": 715.0,
-        "gammaFlip": 669.63,
-        "netGex": 1072749.0,
-        "gammaRegime": "positive",
+        "asOf": "2026-12-31",
+        "spot": 662.52,
+        "putWall": 660.0,
+        "callWall": 705.0,
+        "gammaFlip": 666.39,
+        "netGex": -182444203.0,
+        "gammaRegime": "negative",
         "spotAsset": {
           "symbol": "NDX",
           "spot": 27555.18,
-          "ratio": 41.1499,
+          "ratio": 41.5915,
           "unit": "pts",
-          "putWall": 25924.4,
-          "callWall": 29422.2,
-          "gammaFlip": 27555.2
+          "putWall": 27450.4,
+          "callWall": 29322.0,
+          "gammaFlip": 27716.1
         },
-        "expiration": "2026-12-31",
-        "maxPain": 667.0,
-        "expectedMove": 5.88,
-        "putCallOiRatio": 1.189
+        "expiration": "2027-01-04",
+        "maxPain": 670.0,
+        "expectedMove": 7.36,
+        "putCallOiRatio": 1.303
       }
     }
   }
